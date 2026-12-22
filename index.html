@@ -130,6 +130,29 @@ details.comp[open]>summary{border-bottom:1px solid var(--line)}
 .tform{display:grid;grid-template-columns:1fr 200px auto;gap:8px}
 a.btn{text-decoration:none;display:inline-block}
 .btn[aria-disabled="true"]{background:var(--line);color:var(--mute);pointer-events:none}
+/* coverage tracker */
+.pn h3 .r{margin-left:auto}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px}
+table.trk{border-collapse:collapse;width:100%;font-size:13.5px}
+table.trk th,table.trk td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.trk thead th{background:var(--bg);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);position:sticky;top:0}
+table.trk tbody tr:hover{background:#f6f9fb}
+table.trk tbody th{font-weight:600;min-width:220px}
+table.trk .linkb{text-align:left}
+.pn h3 .chip{font:700 12.5px Inter,sans-serif;text-transform:none;letter-spacing:0}
+.linkb.nolink{text-decoration:none;color:var(--ink);text-align:left;font-weight:600}
+.linkb.nolink:hover span{text-decoration:underline}
+table.mx{width:auto}
+table.mx th,table.mx td{padding:4px 6px}
+table.mx .stick{position:sticky;left:0;background:var(--panel);z-index:1;min-width:120px;white-space:nowrap}
+table.mx thead .stick{background:var(--bg);z-index:2}
+table.mx th.vh{height:230px;vertical-align:bottom;padding:6px 2px}
+.vt{writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;text-decoration:none;max-height:225px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:none;letter-spacing:0}
+table.mx .cell{text-align:center;vertical-align:middle;min-width:30px}
+.mx-b{width:24px;height:24px;border-radius:7px;border:1px solid var(--line);background:#fff;color:#fff;font-size:12px;line-height:1;padding:0}
+.mx-b.on{background:var(--acc);border-color:var(--acc)}
+.mx-b:hover{border-color:var(--acc)}
+table.mx tr.tot th,table.mx tr.tot td{background:var(--bg)}
 @media(max-width:640px){.npf,.tform{grid-template-columns:1fr}.pstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .sech{margin:22px 0 10px;display:flex;align-items:center;gap:10px}
 .sech h3{margin:0;font:700 20px "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--band)}
@@ -541,7 +564,7 @@ function vToday(){
  const m=monthsIn(),tw=totalWords(),st=COMP.filter(x=>ccOf(x.c).st>0).length,tp=weekTopic(),act=W.projects.filter(p=>p.status==="active");
  const ns=nextStep();
  return `<div class="hello"><h2>${greet()}</h2><div class="rsub">Month ${m} at Booth Welsh${W.target?` · Chartership target ${esc(fmtM(W.target))}`:""}</div></div>
- <div class="row" style="flex-wrap:wrap;margin-bottom:16px"><button class="btn" data-act="pnew">➕ Log a new project</button><button class="btn ghost" data-tab="tmpl">📄 Templates</button><button class="btn ghost" data-tab="cc">🎓 Chartership</button><button class="btn ghost" data-tab="learn">📚 Learning</button></div>
+ <div class="row" style="flex-wrap:wrap;margin-bottom:16px"><button class="btn" data-act="pnew">➕ Log a new project</button><button class="btn ghost" data-tab="tmpl">📄 Templates</button><button class="btn ghost" data-act="gotrk">📊 Coverage tracker</button><button class="btn ghost" data-tab="cc">🎓 Chartership</button><button class="btn ghost" data-tab="learn">📚 Learning</button></div>
  <div class="grid">
   <div class="pn stat"><b>${st}/18</b><span>🎓 C&C sections started</span><div class="bar"><i style="width:${Math.round(st/18*100)}%"></i></div></div>
   <div class="pn stat"><b>${tw.toLocaleString()}</b><span>✍️ words drafted (aim 3,500–4,300)</span><div class="bar"><i style="width:${Math.min(100,Math.round(tw/4300*100))}%"></i></div></div>
@@ -673,6 +696,45 @@ function vComp(x){
  <label class="f" for="tx-${x.c}">My draft (my own words, about 200–240 words)</label><textarea id="tx-${x.c}" data-cc="text" data-c="${x.c}" style="min-height:150px" placeholder="Context, action, result. Write 'I did', 'I calculated', 'I checked'…">${esc(s.text)}</textarea>
  <div class="checks" id="ck-${x.c}">${checks(s.text)}</div></div></details>`;
 }
+/* ---------- coverage tracker: each C&C section × the projects and CPD that cover it ---------- */
+const COV=["Gap","Thin","Covered","Strong"],COVC=["bad","warn","acc","ok"];
+const carFull=p=>[p.c,p.a,p.r].every(s=>words(s)>0);
+function covOf(c){
+ const ps=W.projects.filter(p=>p.comps.includes(c)),cpd=W.cpd.filter(x=>x.comp===c),h=cpd.reduce((a,x)=>a+(+x.h||0),0);
+ const strong=ps.some(p=>p.status==="done"&&carFull(p));
+ const lv=!ps.length&&!cpd.length?0:ps.length<=1?1:strong?3:2;
+ return {ps,cpd,h,lv};
+}
+function covNext(x,v){
+ const s=ccOf(x.c),m=s.main&&projBy(s.main);
+ if(v.lv===0)return x.c==="E4"?"Log CPD and set a CPD plan on the Learning tab":"Tag a project with "+x.c+" or log CPD against it";
+ if(!v.ps.length)return "CPD only: find a project example too";
+ if(v.lv===1)return "Find a second example";
+ if(!m)return "Choose a main example";
+ if(!carFull(m))return "Write CAR notes for "+m.name;
+ if(!words(s.text))return "Start drafting the section";
+ return words(s.text)+" words drafted";
+}
+function vTracker(){
+ const rows=COMP.map(x=>({x,v:covOf(x.c)})),n=[0,0,0,0];rows.forEach(r=>n[r.v.lv]++);
+ const view=W.trv==="matrix"?"matrix":"list";
+ const order={active:0,paused:1,done:2},ps=[...W.projects].sort((a,b)=>(order[a.status]??3)-(order[b.status]??3)||String(a.start||"").localeCompare(String(b.start||"")));
+ const head=`<section class="pn w4" id="tracker"><h3>📊 Coverage tracker<span class="r chips" role="group" aria-label="Tracker view"><button class="chip" data-act="trv" data-k="list" aria-pressed="${view==="list"}">By section</button><button class="chip" data-act="trv" data-k="matrix" aria-pressed="${view==="matrix"}">Matrix</button></span></h3>
+  <p class="small muted" style="margin:0 0 8px">Each section of the standard with the projects and CPD that cover it. <b>Strong</b> = 2 or more projects including a finished one with full CAR notes · <b>Covered</b> = 2 or more projects · <b>Thin</b> = 1 project, or CPD only · <b>Gap</b> = nothing yet.</p>
+  <div class="chips" style="margin-bottom:10px">${[3,2,1,0].map(i=>`<span class="pill ${COVC[i]}">${COV[i]}: ${n[i]}</span>`).join("")}</div>`;
+ if(view==="list")return head+`<div class="tscroll"><table class="trk"><thead><tr><th scope="col">Section</th><th scope="col">Coverage</th><th scope="col">Projects that cover it</th><th scope="col">CPD</th><th scope="col">Next step</th></tr></thead><tbody>
+  ${rows.map(({x,v})=>{const s=ccOf(x.c);return `<tr><th scope="row"><button class="linkb nolink" data-act="gocomp" data-c="${x.c}">${ccChip(x.c)} <span>${esc(x.t)}</span></button></th>
+  <td><span class="pill ${COVC[v.lv]}">${COV[v.lv]}</span></td>
+  <td>${v.ps.length?v.ps.map(p=>`<button class="linkb" data-act="popen" data-id="${p.id}">${p.id===s.main?"★ ":""}${esc(p.name)}</button>${p.status!=="done"?` <span class="small muted">(${esc(STN[p.status]||"")})</span>`:""}`).join("<br>"):`<span class="muted">None yet</span>`}</td>
+  <td>${v.cpd.length?`${v.cpd.length} ${v.cpd.length===1?"entry":"entries"}${v.h?`<br><span class="small muted">${+v.h.toFixed(1)} h</span>`:""}`:`<span class="muted">–</span>`}</td>
+  <td class="small">${esc(covNext(x,v))}</td></tr>`}).join("")}</tbody></table></div>
+  <p class="small muted" style="margin:8px 0 0">★ = main example. Click a section to open it, or a project to open its notes.</p></section>`;
+ return head+`<p class="small" style="margin:0 0 8px">Tick a box to tag a project with a section (or untick to remove). It updates the project too.</p>
+  <div class="tscroll"><table class="trk mx"><thead><tr><th scope="col" class="stick">Section</th>${ps.map(p=>`<th scope="col" class="vh"><button class="linkb vt" data-act="popen" data-id="${p.id}" title="${esc(p.name)}">${esc(p.name.length>40?p.name.slice(0,39)+"…":p.name)}</button></th>`).join("")}<th scope="col">CPD</th><th scope="col">Total</th></tr></thead><tbody>
+  ${rows.map(({x,v})=>`<tr><th scope="row" class="stick">${ccChip(x.c)} <span class="pill ${COVC[v.lv]}">${COV[v.lv]}</span></th>${ps.map(p=>{const on=p.comps.includes(x.c),m=ccOf(x.c).main===p.id;return `<td class="cell"><button class="mx-b ${on?"on":""}" data-act="mtog" data-id="${p.id}" data-c="${x.c}" aria-pressed="${on}" aria-label="${esc(x.c)} · ${esc(p.name)}: ${on?"covered":"not covered"}${m?" (main example)":""}">${m?"★":on?"●":""}</button></td>`}).join("")}<td class="cell">${v.cpd.length||""}</td><td class="cell"><b>${v.ps.length}</b></td></tr>`).join("")}
+  <tr class="tot"><th scope="row" class="stick">Sections covered</th>${ps.map(p=>`<td class="cell"><b>${p.comps.filter(c=>COMP.some(x=>x.c===c)).length}</b></td>`).join("")}<td></td><td></td></tr></tbody></table></div>
+  <p class="small muted" style="margin:8px 0 0">● = covered · ★ = main example. Project names link to their notes.</p></section>`;
+}
 function vCC(){
  const tw=totalWords(),cnt=[0,0,0,0];COMP.forEach(x=>cnt[ccOf(x.c).st]++);
  const withMain=COMP.filter(x=>ccOf(x.c).main).length;
@@ -693,6 +755,7 @@ function vCC(){
   <section class="pn w4"><details><summary style="cursor:pointer"><b>📏 IChemE's do's and don'ts</b> <span class="small muted">(from the 2027 guidance for applicants)</span></summary>
    <div class="dos" style="margin-top:10px"><div><b style="color:var(--ok)">Do</b><ul><li>Keep to 3,500–4,300 words, sections roughly equal</li><li>Write "I", and make your own actions clear</li><li>Use Context-Action-Result (CAR) or STAR</li><li>One main in-depth example per section, plus 1–2 supporting ones</li><li>Explain why a chemical engineer was needed, and name methods and equations</li><li>Say how you validated any model</li><li>Explain abbreviations the first time</li><li>Make your CV (2 pages max) match the report, and name your employer in each example</li><li>Get your employer's permission to use the examples</li></ul></div>
    <div><b style="color:var(--bad)">Don't</b><ul><li>Use "we" or "they", or the passive voice</li><li>Exaggerate your role. You'll be asked about it at interview</li><li>Spend too long on background</li><li>Talk in generalities ("I've worked on many projects…")</li><li>Copy anyone else's wording</li><li>Use AI to write whole examples. Only use it to tidy a sentence, and declare any AI use</li><li>Include confidential client information</li></ul></div></div></details></section>
+  ${vTracker()}
  </div>
  ${SECS.map(sc=>`<div class="sech"><h3>${esc(sc.n)}</h3></div>${sc.d?`<p class="small muted" style="margin-top:-6px">${esc(sc.d)}</p>`:""}${COMP.filter(x=>x.s===sc.k).map(vComp).join("")}`).join("")}
  <section class="pn" style="margin-top:20px"><h3>🔗 Useful links</h3><div class="res">${["guide","chartered","mentor","cpd","mcp","code","ethics"].map(k=>`<a href="${RES[k][1]}" target="_blank" rel="noopener">${esc(RES[k][0])}<span>${esc(RES[k][2])}</span></a>`).join("")}</div></section>`;
@@ -773,6 +836,11 @@ document.addEventListener("click",e=>{
  else if(a==="gotmpl"){closeDrawer();W.tab="tmpl";save();render();window.scrollTo(0,0);return}
  else if(a==="npc"||a==="npt"){const s=a==="npc"?npC:npT,v=a==="npc"?t.dataset.c:id;s.has(v)?s.delete(v):s.add(v);t.setAttribute("aria-pressed",s.has(v));return}
  else if(a==="pfilt"){W.pf=t.dataset.k}
+ else if(a==="gotrk"){W.tab="cc";save();render();const tr=$("tracker");tr&&tr.scrollIntoView({block:"start"});return}
+ else if(a==="trv"){W.trv=t.dataset.k;save();render();const tr=$("tracker");tr&&tr.scrollIntoView({block:"start"});return}
+ else if(a==="mtog"){const p=projBy(id),c=t.dataset.c;if(!p)return;p.comps=p.comps.includes(c)?p.comps.filter(x=>x!==c):[...p.comps,c];
+  if(!p.comps.includes(c)){const s=ccOf(c);if(s.main===id)s.main="";s.supp=s.supp.filter(x=>x!==id)}
+  const sx=window.scrollX,sy=window.scrollY,sc=document.querySelector(".tscroll"),sl=sc?sc.scrollLeft:0;save();render();window.scrollTo(sx,sy);const sc2=document.querySelector(".tscroll");if(sc2)sc2.scrollLeft=sl;const b=document.querySelector(`.mx-b[data-id="${id}"][data-c="${c}"]`);b&&b.focus({preventScroll:true});return}
  else if(a==="tmdel"){const tm=W.tmpl.find(x=>x.id===id);if(!tm||!confirm("Remove \""+tm.name+"\" from your templates?"))return;W.tmpl=W.tmpl.filter(x=>x.id!==id);W.projects.forEach(p=>{p.tpl=(p.tpl||[]).filter(x=>x!==id)})}
  else if(a==="aiok"){const p=projBy(dp);p.ai=false;save();$("dbox").innerHTML=vProjectDrawer(p);return}
  else if(a==="ldel"){const p=projBy(dp);p.log=p.log.filter(l=>l.id!==id);save();$("dbox").innerHTML=vProjectDrawer(p);return}
