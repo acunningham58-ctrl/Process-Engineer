@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Engineering Hub</title>
+<meta name="theme-color" content="#1f4e6b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#edf2f5;--panel:#fff;--ink:#132430;--mute:#55657a;--line:#dfe7ec;--band:#1f4e6b;--bandD:#173d54;--acc:#0e8a8a;--accD:#0a6f6f;--accBg:#ddf1f0;--warn:#b7790a;--warnBg:#f7eedb;--bad:#c0392b;--badBg:#f9e4e1;--ok:#2f7d4a;--okBg:#e2f2e7;--shadow:0 1px 2px rgba(19,36,48,.06),0 6px 18px rgba(19,36,48,.07);
+--sA:#2364aa;--sAbg:#e3edf8;--sB:#0d8a73;--sBbg:#dff2ee;--sC:#b7790a;--sCbg:#f7eedb;--sD:#7a62c9;--sDbg:#eeeafa;--sE:#c1446d;--sEbg:#f8e3ea;--sP:#55657a;--sPbg:#e9eef2}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--accD)}
+.app{display:grid;grid-template-columns:88px 1fr;min-height:100vh}
+nav.side{background:var(--bandD);display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px;position:sticky;top:0;height:100vh}
+.logo{width:48px;height:48px;border-radius:14px;background:var(--acc);color:#fff;display:grid;place-items:center;font:700 24px "Barlow Condensed",sans-serif;margin-bottom:10px}
+nav.side button{width:72px;border:0;background:none;color:#cfe0ea;border-radius:12px;padding:9px 4px;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav.side button .i{font-size:20px;line-height:1}
+nav.side button[aria-current="page"]{background:rgba(255,255,255,.14);color:#fff}
+nav.side button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+main{min-width:0}
+header.top{background:var(--band);background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 18px,transparent 18px 36px);color:#fff;padding:18px 28px 16px;border-top:4px solid var(--acc)}
+header.top h1{margin:0;font:700 32px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.5px}
+header.top .sub{color:#cfe0ea;font-weight:600;margin-top:4px}
+.wrap{padding:22px 28px 60px;max-width:1280px}
+.hello h2{margin:0;font:700 30px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.hello .rsub{color:var(--mute);font-weight:600;margin:2px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}
+.pn{background:var(--panel);border-radius:16px;box-shadow:var(--shadow);padding:18px;min-width:0}
+.w2{grid-column:span 2}.w3{grid-column:span 3}.w4{grid-column:span 4}
+.pn h3{margin:0 0 12px;color:var(--band);font:700 17px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;display:flex;align-items:center;gap:8px}
+.pn h3 .r{margin-left:auto}
+.muted{color:var(--mute)}
+.small{font-size:13px}
+.stat{display:flex;flex-direction:column;gap:2px}
+.stat b{font:700 38px/1 "Barlow Condensed",sans-serif;color:var(--band)}
+.stat span{color:var(--mute);font-weight:600;font-size:13px}
+.stat .bar{margin-top:8px}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;position:relative}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.btn{border:0;border-radius:10px;padding:9px 14px;font-weight:700;background:var(--acc);color:#fff;white-space:nowrap}
+.btn:hover{background:var(--accD)}
+.btn.ghost{background:var(--accBg);color:var(--accD)}
+.btn.ghost:hover{background:#cbe9e7}
+.btn.sm{padding:6px 10px;font-size:13px}
+.btn.danger{background:var(--badBg);color:var(--bad)}
+.linkb{border:0;background:none;color:var(--accD);font-weight:700;padding:0;text-decoration:underline}
+input[type=text],input[type=date],input[type=month],input[type=number],select,textarea{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;width:100%;min-width:0}
+textarea{resize:vertical;min-height:70px;line-height:1.45}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:0;border-color:transparent}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc);flex:none}
+label.f{display:block;font-weight:700;font-size:13px;color:var(--mute);margin:10px 0 4px}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{min-width:0}
+.addf{display:grid;grid-template-columns:1fr 150px 150px auto;gap:8px}
+ul.list{list-style:none;margin:0;padding:0}
+ul.list li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+ul.list li:last-child{border-bottom:0}
+ul.list li .t{flex:1;min-width:0}
+.x{border:0;background:none;color:var(--mute);font-size:18px;line-height:1;padding:2px 6px;border-radius:6px}
+.x:hover{background:var(--badBg);color:var(--bad)}
+.pill{display:inline-block;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:700;background:var(--line);color:var(--mute);white-space:nowrap}
+.pill.ok{background:var(--okBg);color:var(--ok)}.pill.warn{background:var(--warnBg);color:var(--warn)}.pill.bad{background:var(--badBg);color:var(--bad)}.pill.acc{background:var(--accBg);color:var(--accD)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 10px;font-size:12.5px;font-weight:700;color:var(--mute)}
+.chip[aria-pressed="true"]{background:var(--accBg);border-color:var(--acc);color:var(--accD)}
+.cc{border-radius:7px;padding:1px 7px;font-size:12px;font-weight:800}
+.sA{background:var(--sAbg);color:var(--sA)}.sB{background:var(--sBbg);color:var(--sB)}.sC{background:var(--sCbg);color:var(--sC)}.sD{background:var(--sDbg);color:var(--sD)}.sE{background:var(--sEbg);color:var(--sE)}.sP{background:var(--sPbg);color:var(--sP)}
+.done .t{text-decoration:line-through;color:var(--mute)}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.pcard{text-align:left;border:0;background:var(--panel);border-radius:16px;box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;gap:8px;border-top:4px solid var(--acc)}
+.pcard:hover{box-shadow:0 2px 4px rgba(19,36,48,.08),0 10px 26px rgba(19,36,48,.12)}
+.pcard h4{margin:0;font-size:16px}
+.pcard p{margin:0;color:var(--mute);font-size:13.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.drawer{position:fixed;inset:0;background:rgba(19,36,48,.45);display:flex;justify-content:flex-end;z-index:50}
+.drawer[hidden]{display:none}
+.dbox{background:var(--bg);width:min(640px,100%);height:100%;overflow:auto;padding:20px 22px 40px}
+.dbox h2{margin:0;font:700 26px "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--band)}
+.dhead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.dhead .x{margin-left:auto;font-size:26px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.sec{margin-top:18px}
+.sec h4{margin:0 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--band)}
+details.comp{background:var(--panel);border-radius:14px;box-shadow:var(--shadow);margin-bottom:10px}
+details.comp>summary{list-style:none;cursor:pointer;padding:13px 16px;display:flex;align-items:center;gap:10px}
+details.comp>summary::-webkit-details-marker{display:none}
+details.comp>summary .ttl{flex:1;font-weight:700;min-width:0}
+details.comp>summary .wc{color:var(--mute);font-size:12.5px;font-weight:700;white-space:nowrap}
+details.comp[open]>summary{border-bottom:1px solid var(--line)}
+.cbody{padding:12px 16px 16px}
+.need{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:13.5px}
+.hint{font-size:13.5px;margin-top:8px}
+.checks{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.sech{margin:22px 0 10px;display:flex;align-items:center;gap:10px}
+.sech h3{margin:0;font:700 20px "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--band)}
+.steps li{align-items:flex-start}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dos ul{margin:6px 0 0;padding-left:18px}.dos li{margin:3px 0;font-size:13.5px}
+.topic h4{margin:0;font:700 24px "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--ink)}
+.topic .why{background:var(--accBg);color:var(--accD);border-radius:10px;padding:8px 12px;font-weight:600;font-size:13.5px;margin:8px 0}
+.topic ul.kp{margin:6px 0 0;padding-left:18px}.topic ul.kp li{margin:4px 0}
+.q{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}
+.q .qq{font-weight:700;margin-bottom:8px}
+.q .opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.q .opts button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;text-align:left;font-size:13.5px}
+.q .opts button.right{background:var(--okBg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.q .opts button.wrong{background:var(--badBg);border-color:var(--bad);color:var(--bad)}
+.q .fb{margin-top:8px;font-size:13.5px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.tbtn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px;text-align:left;font-weight:700;font-size:13.5px;display:flex;gap:8px;align-items:flex-start}
+.tbtn[aria-current="true"]{border-color:var(--acc);background:var(--accBg)}
+.tbtn .tk{margin-left:auto;color:var(--ok)}
+.res a{display:block;padding:7px 0;border-bottom:1px solid var(--line);font-weight:600;text-decoration:none}
+.res a:hover{text-decoration:underline}
+.res a span{display:block;color:var(--mute);font-weight:400;font-size:12.5px}
+.cpdf{display:grid;grid-template-columns:130px 1fr 150px 90px;gap:8px}
+.cpdf2{display:grid;grid-template-columns:1fr 170px 140px auto;gap:8px;margin-top:8px;align-items:center}
+.empty{color:var(--mute);font-size:13.5px;padding:8px 0}
+.note{background:var(--warnBg);color:#6d4a06;border-radius:12px;padding:10px 14px;font-size:13.5px;margin-bottom:16px}
+.foot{color:var(--mute);font-size:12.5px;margin-top:26px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.w3,.w4{grid-column:span 2}}
+@media(max-width:640px){
+.app{grid-template-columns:1fr}
+nav.side{position:fixed;bottom:0;top:auto;left:0;right:0;height:auto;flex-direction:row;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:40}
+nav.side .logo{display:none}
+nav.side button{width:auto;flex:1}
+header.top{padding:16px 16px 14px}header.top h1{font-size:28px}
+.wrap{padding:16px 14px 100px}
+.grid{grid-template-columns:1fr}.w2,.w3,.w4{grid-column:auto}
+.addf,.cpdf,.cpdf2{grid-template-columns:1fr 1fr}
+.addf input[type=text],.cpdf input[type=text]{grid-column:1/-1}
+.two,.three,.dos{grid-template-columns:1fr}
+.q .opts{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Sections">
+ <div class="logo" aria-hidden="true">E</div>
+ <button data-tab="today"><span class="i" aria-hidden="true">🏠</span>Today</button>
+ <button data-tab="projects"><span class="i" aria-hidden="true">📁</span>Projects</button>
+ <button data-tab="cc"><span class="i" aria-hidden="true">🎓</span>Chartership</button>
+ <button data-tab="learn"><span class="i" aria-hidden="true">📚</span>Learning</button>
+</nav>
+<main>
+ <header class="top"><h1>Engineering Hub</h1><div class="sub" id="clock"></div></header>
+ <div class="wrap" id="view"></div>
+</main>
+</div>
+<div class="drawer" id="drawer" hidden><div class="dbox" id="dbox" role="dialog" aria-modal="true" aria-labelledby="dtitle"></div></div>
+<input type="file" id="bkfile" accept="application/json,.json" class="sr" aria-label="Choose backup file">
+<script>
+(()=>{
+const KEY="eng-hub";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const iso=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)};
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const pd=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d||1)};
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmtD=s=>{if(!s)return"";const d=pd(s);return d.getDate()+" "+MON[d.getMonth()]+(d.getFullYear()!==today().getFullYear()?" "+d.getFullYear():"")};
+const fmtM=s=>{if(!s)return"";const [y,m]=s.split("-").map(Number);return MON[m-1]+" "+y};
+const words=t=>(String(t||"").trim().match(/\S+/g)||[]).length;
+
+/* ---------- IChemE C&C competences (from IChemE's 2027 guidance for applicants) ---------- */
+const SECS=[
+ {k:"P",n:"Position of responsibility",d:"A short opening on how your role shows self-direction and accountability for your own technical work."},
+ {k:"A",n:"A · Applying knowledge to practical situations"},
+ {k:"B",n:"B · Design, develop and solve chemical engineering problems"},
+ {k:"C",n:"C · Responsibility, management and leadership"},
+ {k:"D",n:"D · Communication and interpersonal skills"},
+ {k:"E",n:"E · Personal and professional commitment"}];
+const COMP=[
+ {c:"POR",s:"P",t:"Position of responsibility",need:"Explain where you work with self-direction and are responsible for the technical results of your own work, even though it is checked and approved by others.",hint:"Your pump calculation sheet and vendor datasheet: you produced them and owned the numbers, and a senior engineer checked them."},
+ {c:"A1",s:"A",t:"Keep extending your theoretical knowledge",need:"Show a structured way of finding technical gaps and learning chemical engineering principles (courses, on-the-job learning, IChemE groups, research), and how you used it in your role.",hint:"Use your CPD log and Topic of the week, for example learning NPSH and the affinity laws for the pump job."},
+ {c:"A2",s:"A",t:"Solve challenging problems with chemical engineering principles",need:"One in-depth example using more than one principle (balances, fluid dynamics, thermodynamics, modelling). Name the methods and equations. If you used a model, explain how you validated it. Explain why a chemical engineer was needed.",hint:"Chiller system: FloNet hydraulic model plus mass and energy balance. Say how you checked the model against hand calculations or design data."},
+ {c:"B1",s:"B",t:"Identify and define requirements, problems and opportunities",need:"Your part in shaping requirements or specifications, such as writing a duty specification or datasheet or reviewing a tender, with the engineering behind it.",hint:"Pump datasheet for vendors: you defined the duty point, head, NPSH available and fluid properties."},
+ {c:"B2",s:"B",t:"Investigate, research and analyse",need:"How you planned and ran an investigation, analysis or simulation, compared options, worked within constraints and made sure the answer was safe and feasible.",hint:"Chiller model: what you investigated, which cases you ran, what limited the design."},
+ {c:"B3",s:"B",t:"Process safety and environmental evaluation",need:"Structured hazard studies (HAZOP, HAZID, LOPA) and how you made sure a design was safe. This is process safety, not slips and trips (those go in E2).",hint:"Distillery HAZOPs as scribe, plus checking cause and effect matrices so every required alarm and trip is included."},
+ {c:"C1",s:"C",t:"Plan work and resources",need:"How you planned a significant task: priorities, resources, risks, contingency and budget. Show project management skills.",hint:"Planning your own deliverables on a job: inputs needed, hours, checks and hand-offs."},
+ {c:"C2",s:"C",t:"Manage schedule, budget and commercial elements",need:"Commercial and economic work: cost estimates, quotes, tendering, tracking progress and cost, quality versus cost versus time.",hint:"Pump datasheet leading to vendor quotes: comparing offers on cost and technical fit."},
+ {c:"C3",s:"C",t:"Lead and support others",need:"Leadership does not need a job title: starting improvements, guiding peers or technicians, mentoring, outreach. Show the impact.",hint:"Improving a calculation template, or helping a newer graduate with a method you know."},
+ {c:"C4",s:"C",t:"Quality improvement and best practice",need:"How you make sure your work and others' meets professional standards (checked calculations, quality system) and how you share lessons learned. Name the standards.",hint:"Cross-checking cause and effect matrices against HAZOP actions; calculations checked under company procedure."},
+ {c:"D1",s:"D",t:"Communicate at all levels",need:"Reports, meetings and advice to technical and non-technical people. Say which approach you used and why it worked.",hint:"Scribing HAZOPs: recording deviations and actions clearly for a multi-discipline team."},
+ {c:"D2",s:"D",t:"Present proposals and conclusions",need:"Written reports and presentations, and how you adapted style and content to the audience.",hint:"Presenting chiller balance results to your lead or the client."},
+ {c:"D3",s:"D",t:"Personal skills and inclusion",need:"Working well with different people, handling disagreement, being inclusive, managing your own strengths and weaknesses.",hint:"Asking for help on an unfamiliar tool, or making sure quieter people are heard in a review."},
+ {c:"E1",s:"E",t:"Codes of conduct",need:"How you apply the IChemE Code of Conduct and Ethics and the laws and standards that matter in your role.",hint:"Client confidentiality; working to DSEAR and company procedures on distillery jobs."},
+ {c:"E2",s:"E",t:"Occupational safety",need:"Health and safety at work: site inductions, permits, risk assessments, CDM, HSWA. Mainly occupational, not process safety.",hint:"Site visits to distilleries: inductions, PPE, risk assessments, permits."},
+ {c:"E3",s:"E",t:"Sustainable development",need:"How your engineering reduced energy, water, waste or emissions, or considered community and environmental impact.",hint:"Chiller system: pumping energy, ΔT and COP, ways to save energy."},
+ {c:"E4",s:"E",t:"CPD record and plan",need:"How you find development needs, your objectives for the next 1–2 years with activities and timescales, and how you record and review CPD.",hint:"Use the CPD log and CPD plan on the Learning tab."},
+ {c:"E5",s:"E",t:"Ethics",need:"A real ethical issue you handled: confidentiality, honesty, raising a concern, conflict of interest. Link to the Engineering Council's ethical principles.",hint:"Keeping client and project information confidential."}];
+const CBY=Object.fromEntries(COMP.map(x=>[x.c,x]));
+const ST=["Not started","Ideas","Drafted","Checked"];
+const STC=["","warn","acc","ok"];
+const PRIN={cons:"Mass and energy balance",fluid:"Fluid dynamics",thermo:"Thermodynamics",model:"Modelling",econ:"Economics",tech:"Process technology",chem:"Chemistry",sys:"Systems and safety analysis"};
+const STEPS=["Be an IChemE member","Set up a CPD record (mycareerpath or the log here)","Find a mentor","Collect an example for every competence","Ask Booth Welsh for permission to use project examples","Draft the C&C report (3,500–4,300 words)","Update CV (2 pages max, matches the report)","Get each section verified","Submit the application","Professional review interview"];
+
+/* ---------- links (checked Dec 2026) ---------- */
+const RES={
+ chartered:["Becoming a Chartered Member","https://www.icheme.org/membership/membership-grades/chartered-member/","What Chartered Chemical Engineer needs"],
+ guide:["C&C report guidance (2027)","https://www.icheme.org/media/30255/guidance-for-applicants-for-the-new-cc-report.pdf","The 17 competences, word limits and examples"],
+ cpd:["Demonstrating CPD","https://www.icheme.org/membership/demonstrating-cpd/","How IChemE expects CPD to be recorded"],
+ mcp:["mycareerpath","https://mycareerpath.icheme.org/","IChemE's online CPD and competence tool"],
+ mentor:["Mentoring","https://www.icheme.org/education-career/mentoring/","Find a mentor for chartership (Mentor Match)"],
+ code:["Code of Conduct and Ethics","https://www.icheme.org/about-us/governance/code-of-conduct/","For E1 and E5"],
+ ethics:["Statement of Ethical Principles","https://www.engc.org.uk/standards-guidance/guidance/statement-of-ethical-principles/","Engineering Council, for E5"],
+ safety:["IChemE Safety Centre","https://www.icheme.org/knowledge/safety-centre/","Process safety guidance and webinars"],
+ lpb:["Loss Prevention Bulletin","https://www.icheme.org/knowledge/loss-prevention-bulletin/","Real incident case studies"],
+ training:["IChemE training courses","https://www.icheme.org/career/training/","Quality-assured courses"],
+ ondemand:["On-demand courses","https://www.icheme.org/training-events/training/on-demand-courses/","Learn at your own pace"],
+ tce:["The Chemical Engineer magazine","https://www.thechemicalengineer.com/","IChemE's magazine: news, features and case studies"],
+ sig:["Special Interest Groups","https://www.icheme.org/membership/communities/special-interest-groups/","Join one (good for A1, C4, D1)"],
+ groups:["Member groups (Central Scotland)","https://www.icheme.org/knowledge-networks/communities/member-groups/","Local events and networking"],
+ hazards:["Hazards process safety conference","https://www.icheme.org/hazards","IChemE's process safety conference"]};
+
+/* ---------- topics of the week ---------- */
+const TOP=[
+{id:"pump",t:"Pump sizing and NPSH",why:"Your pump sizing job: datasheet and calculation sheet",kp:["Head needed = static head + friction losses + pressure difference, all in metres of liquid.","Absorbed power P = ρ·g·Q·H / η.","NPSHa = (P_surface − P_vapour)/(ρg) + suction static head − suction friction losses. Keep NPSHa comfortably above NPSHr or the pump cavitates.","Affinity laws for a speed change: Q ∝ N, H ∝ N², P ∝ N³."],res:["training","ondemand"],
+ qs:[["Pump speed goes up 10%. Roughly what happens to the power?",["+10%","+21%","+33%","No change"],2,"P ∝ N³, so 1.1³ ≈ 1.33."],
+ ["Which change makes NPSH available worse?",["Raising the suction tank level","Hotter liquid","A bigger suction pipe","Lower flow"],1,"Hotter liquid has a higher vapour pressure, which cuts NPSHa."],
+ ["Water, Q = 0.01 m³/s, H = 30 m, η = 0.7. Absorbed power?",["2.9 kW","4.2 kW","6.0 kW","42 kW"],1,"1000 × 9.81 × 0.01 × 30 / 0.7 ≈ 4,200 W."]]},
+{id:"net",t:"Hydraulic network models (like FloNet)",why:"Your chiller FloNet model",kp:["Node rule: flow in = flow out at every junction.","Loop rule: head losses around any closed loop add up to zero.","Solvers iterate (Hardy Cross or Newton–Raphson) until both rules hold.","IChemE asks how you validated a model: hand-check a branch, compare with design or measured flows and pressures, test sensitivity."],res:["training","guide"],
+ qs:[["12 L/s enters a junction and 5 L/s leaves by one branch. The other branch carries?",["5 L/s","7 L/s","12 L/s","17 L/s"],1,"Mass balance at the node: 12 − 5 = 7."],
+ ["Best way to show your model is right in the C&C?",["Say the software is industry standard","Compare with hand calcs and design or measured data","Add a screenshot","Run it twice"],1,"IChemE says inputting data into a model isn't enough; explain how results were validated."],
+ ["Two identical branches in parallel. How does the flow split?",["All through the first","Equally","2:1","Depends on the order"],1,"Same resistance and same head loss means equal flow."]]},
+{id:"chw",t:"Chilled water and energy balances",why:"Your chiller mass and energy balance",kp:["Q = ṁ·c_p·ΔT. Water c_p ≈ 4.18 kJ/kg·K.","A common design is 6 °C flow and 12 °C return (ΔT 6 K). A low ΔT means more flow and more pumping.","COP = cooling delivered / electrical power in.","Check your balance closes: chiller duty ≈ sum of loads + pump heat + gains."],res:["ondemand"],
+ qs:[["10 kg/s of water with ΔT = 6 K. Duty?",["25 kW","251 kW","2.5 MW","60 kW"],1,"10 × 4.18 × 6 ≈ 251 kW."],
+ ["A chiller removes 300 kW using 75 kW of electricity. COP?",["0.25","4","5","375"],1,"300 / 75 = 4."],
+ ["Same loads, but ΔT falls from 6 K to 3 K. The flow needed…",["Halves","Stays the same","Doubles","Quadruples"],2,"Q = ṁ c_p ΔT, so half the ΔT needs twice the flow."]]},
+{id:"hazop",t:"HAZOP and the scribe's role",why:"Your distillery HAZOPs",kp:["Split the P&ID into nodes, each with a design intent.","Guidewords × parameters give deviations: No, More, Less, Reverse, As well as, Part of, Other than (e.g. More Pressure, No Flow).","For each: causes → consequences → safeguards → recommendations with owners.","The standard is IEC 61882. A good scribe records clearly so actions can be closed out."],res:["safety","lpb"],
+ qs:[["'More' + 'Level' on a tank gives which deviation?",["Low level","High level / overfill","Reverse flow","Contamination"],1,"More level means high level, which can lead to overfill."],
+ ["Which is a safeguard, not a cause?",["Control valve fails open","High level trip","Operator opens the wrong valve","Blocked line"],1,"A trip protects against the deviation; the others cause it."],
+ ["Which standard covers HAZOP studies?",["IEC 61511","IEC 61882","EEMUA 191","ISO 9001"],1,"IEC 61882 is the HAZOP application guide."]]},
+{id:"ce",t:"Cause and effect matrices",why:"Your cause and effect alarm checks",kp:["Rows are causes (e.g. a high-high level), columns are effects (close a valve, trip a pump, sound an alarm). A mark shows the link.","They turn HAZOP and SIL decisions into what the control system actually does.","Check that every HAZOP safeguard relying on an alarm or trip is there, tags match the P&ID, and setpoints sit between the alarm and the design limit.","An alarm needs an operator response; a trip acts automatically."],res:["safety"],
+ qs:[["Usual order as a value rises?",["Trip, then alarm, then design limit","High alarm, then high-high trip, then design limit","Design limit, then trip","All at the same value"],1,"Alarm first so the operator can act, then the trip, all below the design limit."],
+ ["A HAZOP action asked for a high temperature alarm, but it isn't in the C&E. What do you do?",["Ignore it","Raise it so it's added or formally closed out","Delete the HAZOP action","Add it quietly yourself"],1,"Actions must be tracked and closed formally."],
+ ["Main difference between an alarm and a trip?",["An alarm needs operator action; a trip acts automatically","Alarms are louder","Trips are only for fire","No difference"],0,"That's why every alarm needs a defined response."]]},
+{id:"alarm",t:"Alarm management",why:"Your cause and effect alarm checks",kp:["Every alarm must need a defined operator action, with time to take it.","Key guides: EEMUA 191 and IEC 62682 / ISA-18.2.","Rationalise: remove nuisance, duplicate and standing alarms; set priority by consequence and time to respond.","A common steady-state target is about 1 alarm per 10 minutes per operator."],res:["safety","training"],
+ qs:[["An alarm with no operator action should be…",["Made high priority","Removed or changed to a log event","Kept as it is","Duplicated"],1,"If nobody needs to act, it isn't an alarm."],
+ ["Which is the well-known alarm systems guide?",["EEMUA 191","API 520","BS 7671","IEC 61882"],0,"EEMUA 191: Alarm systems, a guide to design, management and procurement."],
+ ["A 'standing' alarm is one that…",["Stays active for a long time","Is on a standby pump","Has been acknowledged","Is priority 1"],0,"Standing alarms hide new ones and should be fixed."]]},
+{id:"still",t:"Distillery fire and explosion hazards",why:"Your distillery HAZOPs",kp:["Ethanol's flash point is about 13 °C; a 40% ABV spirit is about 26 °C, so flammable vapour can form at normal temperatures.","Ethanol's lower flammable limit is about 3.3% v/v in air.","In the UK, DSEAR 2002 requires a risk assessment and hazardous area zoning (ATEX equipment) where flammable atmospheres can form.","Large stores of spirit can bring a site under COMAH 2015."],res:["safety","lpb"],
+ qs:[["Why is a 40% ABV spirit a fire risk indoors?",["It isn't","Its flash point is close to normal temperatures","It self-ignites at 30 °C","Only pure ethanol burns"],1,"About 26 °C, so a warm stillhouse can give flammable vapour."],
+ ["Which UK regulations cover hazardous area zoning?",["COSHH","DSEAR","CDM","PSSR"],1,"DSEAR 2002."],
+ ["Ethanol's lower flammable limit in air is about…",["0.3%","3.3%","19%","33%"],1,"About 3.3% by volume."]]},
+{id:"fric",t:"Pipe friction and pressure drop",why:"Pump head and FloNet both depend on this",kp:["Re = ρvD/μ: laminar below about 2,000, turbulent above about 4,000.","Darcy–Weisbach: h_f = f·(L/D)·v²/2g. Laminar f = 64/Re; turbulent from the Moody chart or Colebrook.","Fittings and valves: h = K·v²/2g (or equivalent length).","Halve the diameter at the same flow and the friction loss rises roughly 32 times (∝ 1/D⁵)."],res:["ondemand"],
+ qs:[["Water at 1 m/s in a 50 mm pipe (ρ 1000, μ 0.001 Pa·s). Re?",["500, laminar","5,000, transition","50,000, turbulent","500,000"],2,"1000 × 1 × 0.05 / 0.001 = 50,000."],
+ ["Laminar flow at Re = 1,000. Darcy friction factor?",["0.016","0.064","0.64","0.0064"],1,"64 / 1000."],
+ ["Double the flow in the same pipe (turbulent). Friction loss roughly…",["×2","×4","×8","No change"],1,"h_f ∝ v² at roughly constant f."]]},
+{id:"sys",t:"System curves and the operating point",why:"Picking the right pump",kp:["System curve: H = H_static + k·Q².","The operating point is where the pump curve meets the system curve.","Run near the best efficiency point; API 610's preferred range is 70–120% of BEP flow.","Throttling burns head across a valve; a variable speed drive moves the pump curve and saves energy."],res:["training"],
+ qs:[["What sets the operating point?",["Motor size","Where the pump and system curves cross","NPSHr","Pipe rating"],1,"The pump and system must agree on flow and head."],
+ ["Partly closing a discharge valve makes the system curve…",["Steeper, so less flow","Flatter, so more flow","No change","The pump curve moves instead"],0,"Extra resistance steepens the system curve."],
+ ["Why is a VSD often cheaper to run than throttling?",["It removes the static head","Lower speed cuts power roughly with N³ instead of wasting head","Motors are always more efficient","It makes NPSHr zero"],1,"Affinity laws again."]]},
+{id:"bal",t:"Mass and energy balances",why:"Your chiller balance",kp:["In − Out + Generation − Consumption = Accumulation.","At steady state accumulation is zero. Pick a clear boundary and basis first.","Energy: Σṁh in − Σṁh out + Q − W = 0 (steady, ignoring kinetic and potential energy).","Always check closure: a few % error usually means a missing stream or a bad reading."],res:["ondemand"],
+ qs:[["Steady state means…",["No flow","Accumulation is zero","No reaction","Same temperature everywhere"],1,"Nothing builds up over time."],
+ ["Mix 2 kg/s of water at 20 °C with 3 kg/s at 70 °C. Outlet temperature?",["45 °C","50 °C","55 °C","40 °C"],1,"(2×20 + 3×70) / 5 = 50 °C."],
+ ["What should you fix first?",["The software","The boundary and basis","The answer","The pump model"],1,"Everything else depends on them."]]},
+{id:"ref",t:"Refrigeration cycle and chillers",why:"Your chiller system",kp:["Vapour compression: evaporator (takes heat from chilled water) → compressor → condenser (rejects heat) → expansion valve.","Heat rejected ≈ cooling duty + compressor power.","Carnot COP (cooling) = T_cold / (T_hot − T_cold) in kelvin. Real chillers achieve a fraction of this.","A hotter condenser (hot day) means a lower COP."],res:["ondemand"],
+ qs:[["A chiller cools 400 kW with a 100 kW compressor. Heat rejected?",["300 kW","400 kW","500 kW","40 MW"],2,"Energy balance: 400 + 100."],
+ ["Carnot COP between 278 K and 308 K?",["0.9","9.3","10.3","30"],1,"278 / 30 ≈ 9.3."],
+ ["Where does the chilled water give up its heat?",["Condenser","Evaporator","Compressor","Expansion valve"],1,"The refrigerant boils in the evaporator."]]},
+{id:"sil",t:"Functional safety, SIL and LOPA",why:"Where your C&E trips come from",kp:["IEC 61511 covers safety instrumented systems in the process industry.","SIL bands (low demand, PFDavg): SIL 1 = 0.1–0.01, SIL 2 = 0.01–0.001, SIL 3 = 0.001–0.0001.","LOPA: initiating event frequency × PFD of each independent protection layer, compared with the tolerable frequency.","A protection layer must be independent, effective and auditable; a typical credit is a factor of 10."],res:["safety","training"],
+ qs:[["Initiating event 0.1 per year, two layers with PFD 0.1 each. Mitigated frequency?",["0.01 /yr","0.001 /yr","0.0001 /yr","0.2 /yr"],1,"0.1 × 0.1 × 0.1."],
+ ["SIL 2 PFDavg range?",["0.1–0.01","0.01–0.001","0.001–0.0001","Below 0.0001"],1,"SIL 2 = 0.01 to 0.001."],
+ ["Can the control loop that caused the event also be a protection layer for it?",["Yes","No, it isn't independent","Only if SIL 3","Yes, if it has an alarm"],1,"Independence is required."]]},
+{id:"relief",t:"Overpressure and relief",why:"Pumps and chillers can be blocked in",kp:["List credible cases: blocked outlet, fire, control valve failure, thermal expansion, tube rupture, utility failure.","Size the relief device for the worst credible (controlling) case.","Key guides: API 520 (sizing) and API 521 (scenarios and disposal). In the UK, the Pressure Systems Safety Regulations 2000 apply.","Liquid-full pipework blocked in and heated by sun or tracing needs thermal relief."],res:["safety"],
+ qs:[["The 'controlling case' is the scenario with…",["The highest likelihood","The biggest relief rate","The lowest cost","The first one listed"],1,"The device must cope with the worst credible case."],
+ ["A liquid-full line is isolated at both ends in the sun. Risk?",["Cavitation","Overpressure from thermal expansion","Vacuum collapse","None"],1,"Liquids expand and are nearly incompressible."],
+ ["UK regulations for pressure systems?",["PSSR 2000","DSEAR 2002","COSHH 2002","RIDDOR"],0,"Pressure Systems Safety Regulations 2000."]]},
+{id:"hx",t:"Heat exchangers: U, A and LMTD",why:"Chiller evaporators and condensers",kp:["Q = U·A·ΔT_lm.","ΔT_lm = (ΔT1 − ΔT2) / ln(ΔT1/ΔT2).","Fouling adds resistance and lowers U, so designs add fouling factors.","Counter-current flow gives a higher LMTD than co-current for the same temperatures."],res:["ondemand"],
+ qs:[["ΔT1 = 20 K and ΔT2 = 10 K. LMTD?",["15 K","14.4 K","12 K","10 K"],1,"10 / ln 2 ≈ 14.4 K."],
+ ["Fouling makes U…",["Higher","Lower","Unchanged","Negative"],1,"Extra resistance to heat transfer."],
+ ["Which arrangement gives the higher LMTD?",["Co-current","Counter-current","They're always equal","Cross-flow always"],1,"Counter-current keeps a bigger driving force."]]},
+{id:"law",t:"UK safety law for process plants",why:"Needed for E1 and E2",kp:["HSWA 1974: the umbrella duty of care.","COMAH 2015: major accident hazards above set quantities of dangerous substances.","DSEAR 2002: fire and explosion risks from dangerous substances, including zoning.","COSHH 2002 (health), PSSR 2000 (pressure systems), CDM 2015 (construction and design duties)."],res:["code","safety"],
+ qs:[["Which regulations give designers duties on construction projects?",["CDM 2015","COMAH 2015","PSSR 2000","COSHH 2002"],0,"Construction (Design and Management) Regulations 2015."],
+ ["Which regulations cover explosive atmospheres?",["COSHH","DSEAR","RIDDOR","PUWER"],1,"Dangerous Substances and Explosive Atmospheres Regulations 2002."],
+ ["The umbrella UK health and safety law?",["HSWA 1974","COMAH 2015","CDM 2015","ISO 45001"],0,"The Health and Safety at Work etc. Act 1974."]]},
+{id:"dist",t:"Distillation basics (and whisky stills)",why:"Background for distillery work",kp:["Separation relies on relative volatility: the more volatile component concentrates in the vapour.","Reflux ratio trades energy against separation; at minimum reflux you would need infinite stages.","McCabe–Thiele steps off stages between the equilibrium curve and the operating lines.","Ethanol and water form an azeotrope at about 95.6% ethanol by mass (78.2 °C), so simple distillation can't go beyond it."],res:["ondemand"],
+ qs:[["Increase the reflux ratio and you get…",["A purer top product and more energy use","Less energy and a purer product","No change","A lower column pressure"],0,"More reflux means better separation at a higher reboiler duty."],
+ ["Why can't simple distillation give 100% ethanol?",["Ethanol decomposes","The azeotrope","Water is more volatile","The column is too short"],1,"The azeotrope at about 95.6% by mass."],
+ ["At minimum reflux, the number of stages needed is…",["Zero","One","Infinite","Ten"],2,"That's why real designs use about 1.2–1.5 × minimum."]]}];
+const TBY=Object.fromEntries(TOP.map(x=>[x.id,x]));
+const READ=[["IChemE","The Chemical Engineer magazine (an article a month)"],["Towler & Sinnott","Chemical Engineering Design"],["Perry's","Chemical Engineers' Handbook"],["Crane TP-410","Flow of Fluids Through Valves, Fittings and Pipe"],["Karassik et al.","Pump Handbook"],["Trevor Kletz","What Went Wrong?"],["Trevor Kletz","HAZOP and HAZAN"],["EEMUA 191","Alarm systems guide"],["CCPS","Layer of Protection Analysis"],["HSE","Reducing risks, protecting people (R2P2)"],["IChemE","Code of Conduct and Ethics"],["Engineering Council","Statement of Ethical Principles"],["IChemE","C&C report guidance for applicants (2027)"]];
+const RST=["To read","Reading","Done"];
+const CPDT=["On the job","Course","Webinar","Reading","Event or SIG","Mentoring"];
+
+/* ---------- state ---------- */
+function fresh(){
+ const p=(id,name,status,summary,prin,comps,next)=>({id,name,status,start:"",end:"",role:"",summary,prin,comps,c:"",a:"",r:"",log:[],next});
+ return {v:1,tab:"today",start:"2025-09",mentor:"",target:"",steps:{0:true},
+ projects:[
+  p("p1","Pump sizing: datasheet and calculation sheet","done","Sized a pump and produced a vendor datasheet and a calculation sheet from the company Excel templates.",["fluid"],["POR","B1","A2"],"Note the duty point, head build-up and NPSH margin you calculated."),
+  p("p2","Chiller system: hydraulic model and balances","done","Built a hydraulic model of the chiller system in FloNet, then carried out mass and energy balances on it.",["cons","fluid","thermo","model"],["A2","B2","E3"],"Write down how you validated the FloNet model. IChemE asks for this."),
+  p("p3","Distillery HAZOPs: scribe","done","Scribed HAZOP sessions for distillery projects.",["tech","sys"],["B3","D1"],"Note one deviation you recorded that led to a real recommendation."),
+  p("p4","Cause and effect review: alarms and trips","done","Examined cause and effect matrices to check that all the correct alarms were included.",["sys"],["B3","C4"],"Note what you checked against (HAZOP actions, P&IDs) and anything you found missing.")],
+ todos:[
+  {id:uid(),t:"Add dates and my role to the 4 projects",due:"",proj:"",done:false},
+  {id:uid(),t:"Write CAR notes for the chiller model (my best A2 example)",due:"",proj:"p2",done:false},
+  {id:uid(),t:"Look into an IChemE mentor (Mentor Match)",due:"",proj:"",done:false},
+  {id:uid(),t:"Ask about using project examples in my C&C report",due:"",proj:"",done:false}],
+ cc:{},cpd:[],plan:[],read:{},learned:{},quiz:{},pick:null,showDone:false};
+}
+let W;
+function load(){let d=null;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}const f=fresh();W=d&&typeof d==="object"?Object.assign(f,d):f}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(W))}catch(e){}}
+const ccOf=c=>W.cc[c]||(W.cc[c]={st:0,main:"",supp:[],text:""});
+const projBy=id=>W.projects.find(p=>p.id===id);
+const monthsIn=()=>{if(!W.start)return 0;const [y,m]=W.start.split("-").map(Number);const t=today();return Math.max(0,(t.getFullYear()-y)*12+(t.getMonth()+1-m)+1)};
+const weekTopic=()=>{const base=new Date(2026,11,21);const n=Math.floor((today()-base)/(7*864e5));return TOP[((n%TOP.length)+TOP.length)%TOP.length]};
+const totalWords=()=>COMP.reduce((a,x)=>a+words(ccOf(x.c).text),0);
+const cpd12=()=>{const lim=new Date(today());lim.setFullYear(lim.getFullYear()-1);return W.cpd.filter(e=>e.date&&pd(e.date)>=lim).reduce((a,e)=>a+(+e.h||0),0)};
+const ccChip=c=>`<span class="cc s${CBY[c]?CBY[c].s:"P"}">${esc(c)}</span>`;
+
+/* ---------- render ---------- */
+let openSet=new Set();
+function render(){
+ document.querySelectorAll("nav.side button").forEach(b=>b.setAttribute("aria-current",b.dataset.tab===W.tab?"page":"false"));
+ const v=$("view");
+ v.innerHTML=W.tab==="projects"?vProjects():W.tab==="cc"?vCC():W.tab==="learn"?vLearn():vToday();
+ const d=new Date();$("clock").textContent=d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})+" · Graduate process engineer · road to Chartered";
+}
+function greet(){const h=new Date().getHours();return h<12?"Good morning ☀️":h<18?"Good afternoon 👋":"Good evening 🌙"}
+function todoList(){
+ const t=iso(today());
+ const open=W.todos.filter(x=>!x.done).sort((a,b)=>(a.due||"9999")<(b.due||"9999")?-1:1);
+ const done=W.todos.filter(x=>x.done);
+ const li=x=>{const p=x.proj&&projBy(x.proj);let due="";if(x.due){const c=x.done?"":x.due<t?"bad":x.due===t?"warn":"";due=`<span class="pill ${c}">${x.due<t&&!x.done?"Overdue · ":x.due===t?"Today · ":""}${esc(fmtD(x.due))}</span>`}
+  return `<li class="${x.done?"done":""}"><input type="checkbox" data-act="tdone" data-id="${x.id}" ${x.done?"checked":""} aria-label="Done: ${esc(x.t)}"><span class="t">${esc(x.t)}${p?`<br><span class="small muted">📁 ${esc(p.name)}</span>`:""}</span>${due}<button class="x" data-act="tdel" data-id="${x.id}" aria-label="Delete ${esc(x.t)}">×</button></li>`};
+ return `<form class="addf" id="tform"><input type="text" name="t" placeholder="Add a task…" aria-label="Task" required><input type="date" name="due" aria-label="Due date"><select name="proj" aria-label="Project"><option value="">No project</option>${W.projects.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select><button class="btn">Add</button></form>
+ <ul class="list">${open.map(li).join("")||`<li class="empty">All clear 🎉</li>`}</ul>
+ ${done.length?`<button class="linkb small" data-act="tshow">${W.showDone?"Hide":"Show"} done (${done.length})</button>${W.showDone?`<ul class="list">${done.map(li).join("")}</ul>`:""}`:""}`;
+}
+function nextStep(){
+ for(const x of COMP){const s=ccOf(x.c);if(s.st===0){const tagged=W.projects.filter(p=>p.comps.includes(x.c));return {x,tagged}}}
+ return null;
+}
+function vToday(){
+ const m=monthsIn(),tw=totalWords(),st=COMP.filter(x=>ccOf(x.c).st>0).length,tp=weekTopic(),act=W.projects.filter(p=>p.status==="active");
+ const ns=nextStep();
+ return `<div class="hello"><h2>${greet()}</h2><div class="rsub">Month ${m} at Booth Welsh${W.target?` · Chartership target ${esc(fmtM(W.target))}`:""}</div></div>
+ <div class="grid">
+  <div class="pn stat"><b>${st}/18</b><span>🎓 C&C sections started</span><div class="bar"><i style="width:${Math.round(st/18*100)}%"></i></div></div>
+  <div class="pn stat"><b>${tw.toLocaleString()}</b><span>✍️ words drafted (aim 3,500–4,300)</span><div class="bar"><i style="width:${Math.min(100,Math.round(tw/4300*100))}%"></i></div></div>
+  <div class="pn stat"><b>${(+cpd12().toFixed(1))}</b><span>📚 CPD hours, last 12 months</span></div>
+  <div class="pn stat"><b>${Object.keys(W.learned).length}/${TOP.length}</b><span>🧠 topics learned</span></div>
+  <section class="pn w2"><h3>✅ To-do</h3>${todoList()}</section>
+  <section class="pn w2"><h3>🛠️ Current work<button class="btn sm ghost r" data-act="pnew">＋ Project</button></h3>
+   ${act.length?`<ul class="list">${act.map(p=>`<li><span class="t"><button class="linkb" data-act="popen" data-id="${p.id}">${esc(p.name)}</button><br><span class="small muted">${p.log.length?esc((p.log[p.log.length-1].d?fmtD(p.log[p.log.length-1].d)+": ":"")+p.log[p.log.length-1].t):"No notes yet"}</span></span><span class="chips">${p.comps.map(ccChip).join("")}</span></li>`).join("")}</ul>`:`<p class="empty">No active projects. Open a project and set it to "Active", or add a new one.</p>`}
+  </section>
+  <section class="pn w2"><h3>🧠 Topic of the week</h3><div class="topic"><h4>${esc(tp.t)}</h4><div class="why">🔗 ${esc(tp.why)}</div></div><p class="small muted">${Object.keys(W.quiz).filter(k=>k.startsWith(tp.id+"-")).length}/3 quiz questions answered${W.learned[tp.id]?" · ✅ learned":""}</p><button class="btn" data-act="gotopic" data-id="${tp.id}">Open topic</button></section>
+  <section class="pn w2"><h3>🎯 Next chartership step</h3>
+   ${ns?`<p>Start <b>${esc(ns.x.c)} · ${esc(ns.x.t)}</b>.</p><p class="small muted">${esc(ns.x.need)}</p>${ns.tagged.length?`<p class="small">Ideas from your work: ${ns.tagged.map(p=>esc(p.name)).join(", ")}</p>`:`<p class="small">💡 ${esc(ns.x.hint)}</p>`}<button class="btn" data-act="gocomp" data-c="${ns.x.c}">Open ${esc(ns.x.c)}</button>`:`<p>Every section has been started. Keep drafting and get them checked by your mentor.</p>`}
+  </section>
+  <section class="pn w4"><h3>💾 Save and backup</h3><p class="small muted">Everything you type is saved on this device only. Nothing is sent anywhere. Save a backup now and then, or to move to another device.</p><div class="row"><button class="btn ghost" data-act="bkout">💾 Save my data</button><button class="btn ghost" data-act="bkin">📂 Load my data</button></div><p class="small muted" id="bkinfo"></p></section>
+ </div>
+ <p class="foot">Keep client names and confidential details out of anything you share. Your C&C examples should be agreed with your employer first.</p>`;
+}
+function vProjects(){
+ const order={active:0,paused:1,done:2};
+ const ps=[...W.projects].sort((a,b)=>(order[a.status]??3)-(order[b.status]??3));
+ return `<div class="hello"><h2>📁 Projects</h2><div class="rsub">What you did on each job, tagged to the competences it proves</div></div>
+ <div class="row" style="margin-bottom:16px"><button class="btn" data-act="pnew">＋ New project</button><span class="small muted">Tip: use general wording. No client names.</span></div>
+ <div class="pcards">${ps.map(p=>{const car=[p.c,p.a,p.r].filter(s=>words(s)>0).length;const sp={active:"acc",paused:"warn",done:"ok"}[p.status]||"";
+  return `<button class="pcard" data-act="popen" data-id="${p.id}"><div class="row"><span class="pill ${sp}">${esc({active:"Active",paused:"Paused",done:"Done"}[p.status]||"")}</span><span class="small muted">${esc([fmtM(p.start),fmtM(p.end)].filter(Boolean).join(" – "))}</span></div><h4>${esc(p.name)}</h4><p>${esc(p.summary||"No summary yet")}</p><div class="chips">${p.comps.map(ccChip).join("")}</div><div class="small muted">CAR notes ${car}/3 · ${p.log.length} log ${p.log.length===1?"entry":"entries"}</div></button>`}).join("")}</div>`;
+}
+function vProjectDrawer(p){
+ return `<div class="dhead"><h2 id="dtitle">📁 Project</h2><button class="x" data-act="dclose" aria-label="Close">×</button></div>
+ <label class="f" for="pf-name">Name</label><input type="text" id="pf-name" data-pf="name" value="${esc(p.name)}">
+ <div class="three"><div><label class="f" for="pf-status">Status</label><select id="pf-status" data-pf="status">${[["active","Active"],["paused","Paused"],["done","Done"]].map(([k,n])=>`<option value="${k}" ${p.status===k?"selected":""}>${n}</option>`).join("")}</select></div>
+ <div><label class="f" for="pf-start">Start</label><input type="month" id="pf-start" data-pf="start" value="${esc(p.start)}"></div><div><label class="f" for="pf-end">End</label><input type="month" id="pf-end" data-pf="end" value="${esc(p.end)}"></div></div>
+ <label class="f" for="pf-role">My role</label><input type="text" id="pf-role" data-pf="role" value="${esc(p.role)}" placeholder="e.g. Process engineer, checked by lead process engineer">
+ <label class="f" for="pf-sum">What I did</label><textarea id="pf-sum" data-pf="summary">${esc(p.summary)}</textarea>
+ ${p.next?`<p class="small">💡 ${esc(p.next)}</p>`:""}
+ <div class="sec"><h4>Chemical engineering principles used</h4><div class="chips">${Object.entries(PRIN).map(([k,n])=>`<button class="chip" data-act="pprin" data-k="${k}" aria-pressed="${p.prin.includes(k)}">${esc(n)}</button>`).join("")}</div></div>
+ <div class="sec"><h4>Competences this proves</h4><div class="chips">${COMP.map(x=>`<button class="chip" data-act="pcomp" data-c="${x.c}" aria-pressed="${p.comps.includes(x.c)}" title="${esc(x.t)}">${esc(x.c)}</button>`).join("")}</div></div>
+ <div class="sec"><h4>CAR notes (in your own words)</h4>
+ <label class="f" for="pf-c">Context: the problem and why a chemical engineer was needed</label><textarea id="pf-c" data-pf="c">${esc(p.c)}</textarea>
+ <label class="f" for="pf-a">Action: what I did, methods and equations, how I checked it</label><textarea id="pf-a" data-pf="a" style="min-height:110px">${esc(p.a)}</textarea>
+ <label class="f" for="pf-r">Result: outcome and what I learned</label><textarea id="pf-r" data-pf="r">${esc(p.r)}</textarea></div>
+ <div class="sec"><h4>Log</h4><form class="row" id="lform"><input type="date" name="d" value="${iso(today())}" aria-label="Date" style="max-width:150px"><input type="text" name="t" placeholder="What I did today…" aria-label="Log entry" required><button class="btn sm">Add</button></form>
+ <ul class="list">${[...p.log].reverse().map(l=>`<li><span class="pill">${esc(fmtD(l.d)||"No date")}</span><span class="t">${esc(l.t)}</span><button class="x" data-act="ldel" data-id="${l.id}" aria-label="Delete log entry">×</button></li>`).join("")||`<li class="empty">No entries yet.</li>`}</ul></div>
+ <div class="sec row"><button class="btn danger sm" data-act="pdel">Delete project</button></div>`;
+}
+function checks(t){
+ const out=[];if(!words(t))return"";
+ const w=words(t);
+ if(/\b(we|our|us)\b/i.test(t))out.push(["bad","Says 'we' or 'our'. Use 'I'"]);
+ if(/\bthey\b/i.test(t))out.push(["warn","Says 'they'. Make your own role clear"]);
+ if(/\b(was|were|been|being)\s+(decided|reviewed|carried out|completed|done|agreed|performed|undertaken|produced|checked|identified|calculated|designed)\b/i.test(t))out.push(["warn","Passive voice. Say who did it"]);
+ if(!/\bI\b/.test(t))out.push(["warn","No 'I' yet. Write in the first person"]);
+ if(/\b(many projects|several examples|various projects)\b/i.test(t))out.push(["warn","Too general. Give a specific example"]);
+ const ac=[...new Set((t.match(/\b[A-Z]{2,6}s?\b/g)||[]).filter(a=>a!=="I"))];
+ if(ac.length)out.push(["","Explain on first use: "+ac.slice(0,8).join(", ")]);
+ if(w>260)out.push(["warn","Long. Aim for about 200–240 words"]);
+ if(!out.length)out.push(["ok","Looks good"]);
+ return out.map(([c,s])=>`<span class="pill ${c}">${esc(s)}</span>`).join("");
+}
+function vComp(x){
+ const s=ccOf(x.c),w=words(s.text),tagged=W.projects.filter(p=>p.comps.includes(x.c));
+ return `<details class="comp" data-c="${x.c}" ${openSet.has(x.c)?"open":""}><summary>${ccChip(x.c)}<span class="ttl">${esc(x.t)}</span><span class="wc" id="wc-${x.c}">${w} words</span><span class="pill ${STC[s.st]}">${ST[s.st]}</span></summary>
+ <div class="cbody"><div class="need">${esc(x.need)}</div>
+ ${tagged.length?`<p class="hint">📁 <b>Ideas from your projects:</b> ${tagged.map(p=>`<button class="linkb" data-act="popen" data-id="${p.id}">${esc(p.name)}</button>`).join(", ")}</p>`:""}
+ <p class="hint muted">💡 ${esc(x.hint)}</p>
+ <div class="three"><div><label class="f" for="st-${x.c}">Status</label><select id="st-${x.c}" data-cc="st" data-c="${x.c}">${ST.map((n,i)=>`<option value="${i}" ${s.st===i?"selected":""}>${n}</option>`).join("")}</select></div>
+ <div style="grid-column:span 2"><label class="f" for="mn-${x.c}">Main example</label><select id="mn-${x.c}" data-cc="main" data-c="${x.c}"><option value="">Choose a project…</option>${W.projects.map(p=>`<option value="${p.id}" ${s.main===p.id?"selected":""}>${esc(p.name)}</option>`).join("")}</select></div></div>
+ <label class="f">Supporting examples (1–2)</label><div class="chips">${W.projects.filter(p=>p.id!==s.main).map(p=>`<button class="chip" data-act="csupp" data-c="${x.c}" data-id="${p.id}" aria-pressed="${s.supp.includes(p.id)}">${esc(p.name)}</button>`).join("")||`<span class="small muted">Add more projects to pick from.</span>`}</div>
+ <label class="f" for="tx-${x.c}">My draft (my own words, about 200–240 words)</label><textarea id="tx-${x.c}" data-cc="text" data-c="${x.c}" style="min-height:150px" placeholder="Context, action, result. Write 'I did', 'I calculated', 'I checked'…">${esc(s.text)}</textarea>
+ <div class="checks" id="ck-${x.c}">${checks(s.text)}</div></div></details>`;
+}
+function vCC(){
+ const tw=totalWords(),cnt=[0,0,0,0];COMP.forEach(x=>cnt[ccOf(x.c).st]++);
+ const withMain=COMP.filter(x=>ccOf(x.c).main).length;
+ const band=tw<3500?"warn":tw>4300?"bad":"ok";
+ return `<div class="hello"><h2>🎓 Chartership</h2><div class="rsub">Chartered Chemical Engineer · Competence and Commitment (C&C) report</div></div>
+ <div class="grid">
+  <section class="pn w2"><h3>📊 Progress</h3>
+   <div class="row" style="justify-content:space-between"><b>${tw.toLocaleString()} words</b><span class="pill ${band}">${tw<3500?(3500-tw).toLocaleString()+" to go":tw>4300?(tw-4300).toLocaleString()+" over the limit":"Within 3,500–4,300"}</span></div>
+   <div class="bar" style="margin:8px 0 4px"><i style="width:${Math.min(100,tw/4300*100)}%;background:${band==="bad"?"var(--bad)":"var(--acc)"}"></i></div>
+   <p class="small muted">Aim for each of the 18 sections to be roughly the same length: about 200–240 words.</p>
+   <div class="chips">${ST.map((n,i)=>`<span class="pill ${STC[i]}">${n}: ${cnt[i]}</span>`).join("")}<span class="pill acc">Main example chosen: ${withMain}/18</span></div>
+   <div class="row" style="margin-top:12px;flex-wrap:wrap"><button class="btn ghost sm" data-act="copyall">📋 Copy full draft</button><button class="btn ghost sm" data-act="dlall">⬇️ Download as text</button><span class="small muted" id="cpinfo"></span></div>
+  </section>
+  <section class="pn w2"><h3>🧭 My route</h3>
+   <div class="two"><div><label class="f" for="mentor">Mentor</label><input type="text" id="mentor" data-set="mentor" value="${esc(W.mentor)}" placeholder="Not found yet"></div><div><label class="f" for="target">Target to apply</label><input type="month" id="target" data-set="target" value="${esc(W.target)}"></div></div>
+   <ul class="list steps" style="margin-top:8px">${STEPS.map((s,i)=>`<li class="${W.steps[i]?"done":""}"><input type="checkbox" data-act="step" data-i="${i}" ${W.steps[i]?"checked":""} aria-label="${esc(s)}"><span class="t">${i+1}. ${esc(s)}</span></li>`).join("")}</ul>
+  </section>
+  <section class="pn w4"><details><summary style="cursor:pointer"><b>📏 IChemE's do's and don'ts</b> <span class="small muted">(from the 2027 guidance for applicants)</span></summary>
+   <div class="dos" style="margin-top:10px"><div><b style="color:var(--ok)">Do</b><ul><li>Keep to 3,500–4,300 words, sections roughly equal</li><li>Write "I", and make your own actions clear</li><li>Use Context-Action-Result (CAR) or STAR</li><li>One main in-depth example per section, plus 1–2 supporting ones</li><li>Explain why a chemical engineer was needed, and name methods and equations</li><li>Say how you validated any model</li><li>Explain abbreviations the first time</li><li>Make your CV (2 pages max) match the report, and name your employer in each example</li><li>Get your employer's permission to use the examples</li></ul></div>
+   <div><b style="color:var(--bad)">Don't</b><ul><li>Use "we" or "they", or the passive voice</li><li>Exaggerate your role. You'll be asked about it at interview</li><li>Spend too long on background</li><li>Talk in generalities ("I've worked on many projects…")</li><li>Copy anyone else's wording</li><li>Use AI to write whole examples. Only use it to tidy a sentence, and declare any AI use</li><li>Include confidential client information</li></ul></div></div></details></section>
+ </div>
+ ${SECS.map(sc=>`<div class="sech"><h3>${esc(sc.n)}</h3></div>${sc.d?`<p class="small muted" style="margin-top:-6px">${esc(sc.d)}</p>`:""}${COMP.filter(x=>x.s===sc.k).map(vComp).join("")}`).join("")}
+ <section class="pn" style="margin-top:20px"><h3>🔗 Useful links</h3><div class="res">${["guide","chartered","mentor","cpd","mcp","code","ethics"].map(k=>`<a href="${RES[k][1]}" target="_blank" rel="noopener">${esc(RES[k][0])}<span>${esc(RES[k][2])}</span></a>`).join("")}</div></section>`;
+}
+function vTopic(tp){
+ return `<div class="topic"><h4>${esc(tp.t)}</h4><div class="why">🔗 Linked to: ${esc(tp.why)}</div><ul class="kp">${tp.kp.map(k=>`<li>${esc(k)}</li>`).join("")}</ul>
+ ${tp.qs.map((q,i)=>{const k=tp.id+"-"+i,ans=W.quiz[k];return `<div class="q"><div class="qq">Q${i+1}. ${esc(q[0])}</div><div class="opts">${q[1].map((o,j)=>`<button data-act="quiz" data-k="${k}" data-j="${j}" class="${ans===undefined?"":j===q[2]?"right":j===ans?"wrong":""}" ${ans!==undefined?"disabled":""}>${esc(o)}</button>`).join("")}</div>${ans!==undefined?`<div class="fb">${ans===q[2]?"✅ Correct.":"❌ Not quite."} ${esc(q[3])}</div>`:""}</div>`}).join("")}
+ <div class="row" style="margin-top:12px;flex-wrap:wrap">${W.learned[tp.id]?`<span class="pill ok">✅ Learned ${esc(fmtD(W.learned[tp.id]))}</span>`:`<button class="btn" data-act="learned" data-id="${tp.id}">Mark as learned and log 0.5 h CPD</button>`}<button class="btn ghost sm" data-act="qreset" data-id="${tp.id}">Retry quiz</button></div>
+ <p class="small muted" style="margin-top:10px">More: ${[...tp.res,"tce"].map(k=>`<a href="${RES[k][1]}" target="_blank" rel="noopener">${esc(RES[k][0])}</a>`).join(" · ")}</p></div>`;
+}
+function vLearn(){
+ const wk=weekTopic(),tp=TBY[W.pick]||wk;
+ const yr=today().getFullYear(),hy=W.cpd.filter(e=>e.date&&e.date.startsWith(yr)).reduce((a,e)=>a+(+e.h||0),0);
+ const pl=W.cpd.filter(e=>e.planned).reduce((a,e)=>a+(+e.h||0),0),un=W.cpd.filter(e=>!e.planned).reduce((a,e)=>a+(+e.h||0),0);
+ const cpd=[...W.cpd].sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+ return `<div class="hello"><h2>📚 Learning</h2><div class="rsub">Built around your projects · counts towards A1 and E4</div></div>
+ <div class="grid">
+  <section class="pn w3"><h3>🧠 ${tp.id===wk.id?"Topic of the week":"Topic"}${tp.id!==wk.id?`<button class="btn sm ghost r" data-act="gotopic" data-id="${wk.id}">Back to this week's</button>`:""}</h3>${vTopic(tp)}</section>
+  <section class="pn"><h3>📈 CPD</h3><div class="stat"><b>${+hy.toFixed(1)}</b><span>hours in ${yr}</span></div><div class="stat" style="margin-top:10px"><b>${+cpd12().toFixed(1)}</b><span>hours, last 12 months</span></div><p class="small muted">Planned ${+pl.toFixed(1)} h · unplanned ${+un.toFixed(1)} h</p></section>
+  <section class="pn w4"><h3>🗂️ All topics</h3><div class="tgrid">${TOP.map(t=>`<button class="tbtn" data-act="gotopic" data-id="${t.id}" aria-current="${t.id===tp.id}">${esc(t.t)}${W.learned[t.id]?`<span class="tk" aria-label="learned">✓</span>`:""}</button>`).join("")}</div></section>
+  <section class="pn w4"><h3>📝 CPD log</h3>
+   <form id="cform"><div class="cpdf"><input type="date" name="date" value="${iso(today())}" aria-label="Date"><input type="text" name="t" placeholder="What I did (course, webinar, reading, on-the-job learning)…" aria-label="Activity" required><select name="type" aria-label="Type">${CPDT.map(x=>`<option>${x}</option>`).join("")}</select><input type="number" name="h" min="0" step="0.5" value="1" aria-label="Hours"></div>
+   <div class="cpdf2"><input type="text" name="note" placeholder="How I'll use it at work (optional)" aria-label="Reflection"><select name="comp" aria-label="Counts towards"><option value="A1">A1 · technical</option><option value="E4">E4 · personal/professional</option><option value="A1,E4">Both</option></select><label class="row small"><input type="checkbox" name="planned" checked> Planned</label><button class="btn">Add</button></div></form>
+   <ul class="list" style="margin-top:8px">${cpd.map(e=>{const fix=!e.date||!(+e.h);return `<li>${fix?`<span class="row" style="flex:none"><input type="date" data-cpdf="date" data-id="${e.id}" value="${esc(e.date)}" aria-label="Date for ${esc(e.t)}" style="width:140px"><input type="number" min="0" step="0.5" data-cpdf="h" data-id="${e.id}" value="${+e.h||""}" placeholder="hrs" aria-label="Hours for ${esc(e.t)}" style="width:72px"></span>`:`<span class="pill">${esc(fmtD(e.date))}</span>`}<span class="t"><b>${esc(e.t)}</b> <span class="small muted">· ${esc(e.type)} · ${fix?`<span class="pill warn">add date and hours</span>`:+e.h+" h"} · ${e.planned?"planned":"unplanned"}</span>${e.note?`<br><span class="small muted">${esc(e.note)}</span>`:""}</span><span class="chips">${String(e.comp||"").split(",").filter(Boolean).map(ccChip).join("")}</span><button class="x" data-act="cdel" data-id="${e.id}" aria-label="Delete CPD entry">×</button></li>`}).join("")||`<li class="empty">Nothing logged yet. Finishing a topic above adds one for you.</li>`}</ul>
+  </section>
+  <section class="pn w2"><h3>🎯 CPD plan (next 1–2 years)</h3><p class="small muted">This is what E4 asks for: objectives, why, how, and by when.</p>
+   <form id="plform"><input type="text" name="g" placeholder="Objective, e.g. Learn LOPA so I can support SIL studies" aria-label="Objective" required><div class="two" style="margin-top:8px"><input type="text" name="how" placeholder="How (course, mentor, on the job)" aria-label="How"><input type="month" name="by" aria-label="By when"></div><button class="btn sm" style="margin-top:8px">Add objective</button></form>
+   <ul class="list" style="margin-top:8px">${W.plan.map(o=>`<li class="${o.done?"done":""}"><input type="checkbox" data-act="pldone" data-id="${o.id}" ${o.done?"checked":""} aria-label="Done: ${esc(o.g)}"><span class="t">${esc(o.g)}${o.how?`<br><span class="small muted">${esc(o.how)}</span>`:""}</span>${o.by?`<span class="pill">${esc(fmtM(o.by))}</span>`:""}<button class="x" data-act="pldel" data-id="${o.id}" aria-label="Delete objective">×</button></li>`).join("")||`<li class="empty">No objectives yet.</li>`}</ul>
+  </section>
+  <section class="pn w2"><h3>📖 Reading list</h3><ul class="list">${READ.map((r,i)=>{const s=W.read[i]||0;return `<li><span class="t"><b>${esc(r[1])}</b><br><span class="small muted">${esc(r[0])}</span></span><button class="pill ${["","warn","ok"][s]}" style="border:0" data-act="rd" data-i="${i}" aria-label="${esc(r[1])}: ${RST[s]}. Change status">${RST[s]}</button></li>`}).join("")}</ul></section>
+  <section class="pn w4"><h3>🔗 IChemE and other resources</h3><div class="res" style="columns:2;column-gap:24px">${Object.values(RES).map(r=>`<a href="${r[1]}" target="_blank" rel="noopener" style="break-inside:avoid">${esc(r[0])}<span>${esc(r[2])}</span></a>`).join("")}</div></section>
+ </div>`;
+}
+
+/* ---------- drawer ---------- */
+let dp=null;
+function openProj(id){dp=id;const p=projBy(id);if(!p)return;$("dbox").innerHTML=vProjectDrawer(p);$("drawer").hidden=false;document.body.style.overflow="hidden";$("pf-name").focus()}
+function closeDrawer(){$("drawer").hidden=true;document.body.style.overflow="";dp=null;render()}
+
+/* ---------- export ---------- */
+function fullDraft(){
+ let o="Competence and Commitment report: draft\n\n";
+ SECS.forEach(sc=>{o+="== "+sc.n+" ==\n\n";COMP.filter(x=>x.s===sc.k).forEach(x=>{const s=ccOf(x.c);o+=x.c+" "+x.t+" ("+words(s.text)+" words)\n"+(s.text.trim()||"[not written yet]")+"\n\n"})});
+ return o+"Total: "+totalWords()+" words (limit 3,500–4,300)\n";
+}
+function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{
+ const t=e.target.closest("[data-tab],[data-act]");if(!t)return;
+ if(t.dataset.tab){W.tab=t.dataset.tab;save();render();window.scrollTo(0,0);return}
+ const a=t.dataset.act,id=t.dataset.id;
+ if(a==="tdel"){W.todos=W.todos.filter(x=>x.id!==id)}
+ else if(a==="tshow"){W.showDone=!W.showDone}
+ else if(a==="pnew"){const p={id:uid(),name:"New project",status:"active",start:iso(today()).slice(0,7),end:"",role:"",summary:"",prin:[],comps:[],c:"",a:"",r:"",log:[],next:""};W.projects.push(p);save();openProj(p.id);$("pf-name").select();return}
+ else if(a==="popen"){openProj(id);return}
+ else if(a==="dclose"){closeDrawer();return}
+ else if(a==="pprin"||a==="pcomp"){const p=projBy(dp),k=a==="pprin"?"prin":"comps",v=a==="pprin"?t.dataset.k:t.dataset.c;p[k]=p[k].includes(v)?p[k].filter(x=>x!==v):[...p[k],v];save();t.setAttribute("aria-pressed",p[k].includes(v));return}
+ else if(a==="ldel"){const p=projBy(dp);p.log=p.log.filter(l=>l.id!==id);save();$("dbox").innerHTML=vProjectDrawer(p);return}
+ else if(a==="pdel"){const p=projBy(dp);if(!confirm("Delete \""+p.name+"\"? This can't be undone."))return;W.projects=W.projects.filter(x=>x.id!==dp);Object.values(W.cc).forEach(s=>{if(s.main===dp)s.main="";s.supp=s.supp.filter(x=>x!==dp)});W.todos.forEach(x=>{if(x.proj===dp)x.proj=""});save();closeDrawer();return}
+ else if(a==="gotopic"){W.pick=id;W.tab="learn";save();render();window.scrollTo(0,0);return}
+ else if(a==="gocomp"){W.tab="cc";openSet.add(t.dataset.c);save();render();const el=document.querySelector(`details.comp[data-c="${t.dataset.c}"]`);if(el){el.scrollIntoView({block:"start"});const ta=el.querySelector("textarea");ta&&ta.focus({preventScroll:true})}return}
+ else if(a==="csupp"){const s=ccOf(t.dataset.c);s.supp=s.supp.includes(id)?s.supp.filter(x=>x!==id):[...s.supp,id];save();t.setAttribute("aria-pressed",s.supp.includes(id));return}
+ else if(a==="quiz"){W.quiz[t.dataset.k]=+t.dataset.j}
+ else if(a==="qreset"){Object.keys(W.quiz).forEach(k=>{if(k.startsWith(id+"-"))delete W.quiz[k]})}
+ else if(a==="learned"){const tp=TBY[id];W.learned[id]=iso(today());W.cpd.push({id:uid(),date:iso(today()),t:"Topic: "+tp.t,type:"Reading",h:0.5,planned:true,comp:"A1",note:"Linked to "+tp.why});}
+ else if(a==="cdel"){W.cpd=W.cpd.filter(x=>x.id!==id)}
+ else if(a==="pldel"){W.plan=W.plan.filter(x=>x.id!==id)}
+ else if(a==="rd"){const i=t.dataset.i;W.read[i]=((W.read[i]||0)+1)%3}
+ else if(a==="copyall"){const txt=fullDraft();(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{$("cpinfo").textContent="Copied ✓"},()=>{download("cc-report-draft.txt",txt,"text/plain");$("cpinfo").textContent="Downloaded instead"});return}
+ else if(a==="dlall"){download("cc-report-draft.txt",fullDraft(),"text/plain");return}
+ else if(a==="bkout"){download("engineering-hub-backup-"+iso(today())+".json",JSON.stringify({app:"engineering-hub",saved:new Date().toISOString(),data:W},null,1),"application/json");$("bkinfo").textContent="Backup saved to your downloads ✓";return}
+ else if(a==="bkin"){$("bkfile").value="";$("bkfile").click();return}
+ else return;
+ save();render();
+});
+document.addEventListener("change",e=>{
+ const t=e.target;
+ if(t.dataset.act==="tdone"){const x=W.todos.find(x=>x.id===t.dataset.id);if(x){x.done=t.checked;save();render()}return}
+ if(t.dataset.act==="step"){W.steps[t.dataset.i]=t.checked;save();render();return}
+ if(t.dataset.act==="pldone"){const o=W.plan.find(x=>x.id===t.dataset.id);if(o){o.done=t.checked;save();render()}return}
+ if(t.dataset.cc==="st"||t.dataset.cc==="main"){const s=ccOf(t.dataset.c);if(t.dataset.cc==="st")s.st=+t.value;else{s.main=t.value;s.supp=s.supp.filter(x=>x!==t.value)}openSet.add(t.dataset.c);save();render();return}
+ if(t.dataset.set){W[t.dataset.set]=t.value;save();return}
+ if(t.dataset.cpdf){const x=W.cpd.find(x=>x.id===t.dataset.id);if(x){x[t.dataset.cpdf]=t.dataset.cpdf==="h"?Math.max(0,+t.value||0):t.value;save();if(x.date&&+x.h)render()}return}
+ if(t.dataset.pf&&dp){const p=projBy(dp);p[t.dataset.pf]=t.value;save();return}
+});
+document.addEventListener("input",e=>{
+ const t=e.target;
+ if(t.dataset.pf&&dp){projBy(dp)[t.dataset.pf]=t.value;save();return}
+ if(t.dataset.cc==="text"){const c=t.dataset.c,s=ccOf(c);s.text=t.value;if(s.st===0&&words(t.value)>0){s.st=2;const sel=$("st-"+c);if(sel)sel.value="2"}save();$("wc-"+c).textContent=words(t.value)+" words";$("ck-"+c).innerHTML=checks(t.value);return}
+ if(t.dataset.set){W[t.dataset.set]=t.value;save()}
+});
+document.addEventListener("toggle",e=>{const d=e.target;if(d.matches&&d.matches("details.comp")){d.open?openSet.add(d.dataset.c):openSet.delete(d.dataset.c)}},true);
+document.addEventListener("submit",e=>{
+ const f=e.target;e.preventDefault();const v=Object.fromEntries(new FormData(f));
+ if(f.id==="tform"){if(!v.t.trim())return;W.todos.push({id:uid(),t:v.t.trim(),due:v.due||"",proj:v.proj||"",done:false});save();render();$("tform").t.focus();return}
+ if(f.id==="lform"){const p=projBy(dp);if(!v.t.trim())return;p.log.push({id:uid(),d:v.d||iso(today()),t:v.t.trim()});p.log.sort((a,b)=>a.d.localeCompare(b.d));save();$("dbox").innerHTML=vProjectDrawer(p);$("lform").t.focus();return}
+ if(f.id==="cform"){if(!v.t.trim())return;W.cpd.push({id:uid(),date:v.date||iso(today()),t:v.t.trim(),type:v.type,h:Math.max(0,+v.h||0),planned:!!v.planned,comp:v.comp,note:(v.note||"").trim()});save();render();return}
+ if(f.id==="plform"){if(!v.g.trim())return;W.plan.push({id:uid(),g:v.g.trim(),how:(v.how||"").trim(),by:v.by||"",done:false});save();render();return}
+});
+$("drawer").addEventListener("click",e=>{if(e.target.id==="drawer")closeDrawer()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("drawer").hidden)closeDrawer()});
+$("bkfile").addEventListener("change",()=>{
+ const f=$("bkfile").files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{let d;try{d=JSON.parse(r.result)}catch(e){alert("That file isn't a backup from this app.");return}
+  if(!d||d.app!=="engineering-hub"||typeof d.data!=="object"){alert("That file isn't a backup from this app.");return}
+  if(!confirm("Replace everything on this device with the backup from "+String(d.saved||"").slice(0,10)+"?"))return;
+  try{localStorage.setItem(KEY+"-before-restore",JSON.stringify(W))}catch(e){}
+  W=Object.assign(fresh(),d.data);save();render();const i=$("bkinfo");if(i)i.textContent="Backup loaded ✓"};
+ r.readAsText(f)});
+
+load();render();
+})();
+</script>
+</body>
+</html>
