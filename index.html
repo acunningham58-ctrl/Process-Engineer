@@ -92,7 +92,13 @@ ul.list li .t{flex:1;min-width:0}
 .dbox{background:var(--bg);width:min(640px,100%);height:100%;overflow:auto;padding:20px 22px 40px}
 .dbox h2{margin:0;font:700 26px "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--band)}
 .dhead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.dhead .dwide{margin-left:auto}
+.dhead .dwide+.x{margin-left:0}
 .dhead .x{margin-left:auto;font-size:26px}
+.dbox{transition:width .2s ease}
+.dbox.wide{width:min(1100px,100%)}
+.dbox textarea{overflow:hidden;min-height:90px}
+@media(max-width:640px){.dhead .dwide{display:none}}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .sec{margin-top:18px}
@@ -593,6 +599,7 @@ function render(){
  const v=$("view");
  v.innerHTML=W.tab==="projects"?vProjects():W.tab==="tmpl"?vTmpl():W.tab==="cc"?vCC():W.tab==="learn"?vLearn():vToday();
  const hw=$("hmwrap");if(hw)hw.scrollLeft=hw.scrollWidth;
+ fitAll(v);
  const th=document.documentElement.getAttribute("data-theme")==="dark";const tb=$("thm");if(tb){tb.textContent=th?"☀️ Light":"🌙 Dark";tb.setAttribute("aria-label","Switch to "+(th?"light":"dark")+" mode")}
  const d=new Date();$("clock").textContent=d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})+" · Graduate process engineer · road to Chartered";
 }
@@ -742,7 +749,8 @@ function vTmpl(){
  <section class="pn"><h3>＋ Add a template</h3><form id="tmform" class="tform"><input type="text" name="name" placeholder="Template name" aria-label="Template name" required><select name="cat" aria-label="Category">${TCATS.map(c=>`<option>${esc(c)}</option>`).join("")}</select><button class="btn">Add</button></form></section>`;
 }
 function vProjectDrawer(p){
- return `<div class="dhead"><h2 id="dtitle">📁 Project</h2><button class="x" data-act="dclose" aria-label="Close">×</button></div>
+ const wide=W.dwide!==false;
+ return `<div class="dhead"><h2 id="dtitle">📁 Project</h2><button class="btn sm ghost dwide" data-act="dwide" aria-pressed="${wide}" title="${wide?"Make the panel narrower":"Make the panel wider"}">${wide?"⇥ Narrower":"⇤ Wider"}</button><button class="x" data-act="dclose" aria-label="Close">×</button></div>
  <label class="f" for="pf-name">Name</label><input type="text" id="pf-name" data-pf="name" value="${esc(p.name)}">
  <div class="three"><div><label class="f" for="pf-status">Status</label><select id="pf-status" data-pf="status">${[["active","Active"],["paused","Paused"],["done","Done"]].map(([k,n])=>`<option value="${k}" ${p.status===k?"selected":""}>${n}</option>`).join("")}</select></div>
  <div><label class="f" for="pf-start">Start</label><input type="month" id="pf-start" data-pf="start" value="${esc(p.start)}"></div><div><label class="f" for="pf-end">End</label><input type="month" id="pf-end" data-pf="end" value="${esc(p.end)}"></div></div>
@@ -920,7 +928,11 @@ function vLearn(){
 
 /* ---------- drawer ---------- */
 let dp=null;
-function openProj(id){dp=id;const p=projBy(id);if(!p)return;$("dbox").innerHTML=vProjectDrawer(p);$("drawer").hidden=false;document.body.style.overflow="hidden";$("pf-name").focus()}
+/* text boxes grow to show all their text */
+function fitTA(t){if(!t||t.tagName!=="TEXTAREA"||!t.offsetParent)return;const y=window.scrollY,b=$("dbox"),by=b?b.scrollTop:0;t.style.height="auto";t.style.height=(t.scrollHeight+2)+"px";window.scrollTo(window.scrollX,y);if(b)b.scrollTop=by}
+const fitAll=root=>(root||document).querySelectorAll("textarea").forEach(fitTA);
+function drawProj(p){const b=$("dbox");b.innerHTML=vProjectDrawer(p);b.classList.toggle("wide",W.dwide!==false);fitAll(b)}
+function openProj(id){dp=id;const p=projBy(id);if(!p)return;$("drawer").hidden=false;drawProj(p);document.body.style.overflow="hidden";$("pf-name").focus({preventScroll:true});$("dbox").scrollTop=0}
 function closeDrawer(){$("drawer").hidden=true;document.body.style.overflow="";dp=null;render()}
 
 /* ---------- export ---------- */
@@ -953,8 +965,9 @@ document.addEventListener("click",e=>{
   if(!p.comps.includes(c)){const s=ccOf(c);if(s.main===id)s.main="";s.supp=s.supp.filter(x=>x!==id)}
   const sx=window.scrollX,sy=window.scrollY,sc=document.querySelector(".tscroll"),sl=sc?sc.scrollLeft:0;save();render();window.scrollTo(sx,sy);const sc2=document.querySelector(".tscroll");if(sc2)sc2.scrollLeft=sl;const b=document.querySelector(`.mx-b[data-id="${id}"][data-c="${c}"]`);b&&b.focus({preventScroll:true});return}
  else if(a==="tmdel"){const tm=W.tmpl.find(x=>x.id===id);if(!tm||!confirm("Remove \""+tm.name+"\" from your templates?"))return;W.tmpl=W.tmpl.filter(x=>x.id!==id);W.projects.forEach(p=>{p.tpl=(p.tpl||[]).filter(x=>x!==id)})}
- else if(a==="aiok"){const p=projBy(dp);p.ai=false;save();$("dbox").innerHTML=vProjectDrawer(p);return}
- else if(a==="ldel"){const p=projBy(dp);p.log=p.log.filter(l=>l.id!==id);save();$("dbox").innerHTML=vProjectDrawer(p);return}
+ else if(a==="dwide"){W.dwide=!(W.dwide!==false);save();const b=$("dbox"),y=b.scrollTop;drawProj(projBy(dp));b.scrollTop=y;$("dbox").querySelector('[data-act="dwide"]').focus();return}
+ else if(a==="aiok"){const p=projBy(dp);p.ai=false;save();drawProj(p);return}
+ else if(a==="ldel"){const p=projBy(dp);p.log=p.log.filter(l=>l.id!==id);save();drawProj(p);return}
  else if(a==="pdel"){const p=projBy(dp);if(!confirm("Delete \""+p.name+"\"? This can't be undone."))return;W.projects=W.projects.filter(x=>x.id!==dp);Object.values(W.cc).forEach(s=>{if(s.main===dp)s.main="";s.supp=s.supp.filter(x=>x!==dp)});W.todos.forEach(x=>{if(x.proj===dp)x.proj=""});save();closeDrawer();return}
  else if(a==="gotopic"){W.pick=id;W.tab="learn";save();render();window.scrollTo(0,0);return}
  else if(a==="gocomp"){W.tab="cc";openSet.add(t.dataset.c);save();render();const el=document.querySelector(`details.comp[data-c="${t.dataset.c}"]`);if(el){el.scrollIntoView({block:"start"});const ta=el.querySelector("textarea");ta&&ta.focus({preventScroll:true})}return}
@@ -986,7 +999,7 @@ document.addEventListener("change",e=>{
  if(t.dataset.pf&&dp){const p=projBy(dp);p[t.dataset.pf]=t.value;save();return}
 });
 document.addEventListener("input",e=>{
- const t=e.target;
+ const t=e.target;fitTA(t);
  if(t.dataset.pf&&dp){projBy(dp)[t.dataset.pf]=t.value;save();return}
  if(t.dataset.cc==="text"){const c=t.dataset.c,s=ccOf(c);s.text=t.value;if(s.st===0&&words(t.value)>0){s.st=2;const sel=$("st-"+c);if(sel)sel.value="2"}save();$("wc-"+c).textContent=words(t.value)+" words";$("ck-"+c).innerHTML=checks(t.value);return}
  if(t.dataset.set){W[t.dataset.set]=t.value;save();return}
@@ -995,7 +1008,8 @@ document.addEventListener("input",e=>{
   if(t.dataset.tm==="link"){const u=safeUrl(t.value),o=$("tmo-"+tm.id);if(o){if(u){o.href=u;o.target="_blank";o.rel="noopener";o.removeAttribute("aria-disabled")}else{o.removeAttribute("href");o.setAttribute("aria-disabled","true")}o.closest(".tcard").classList.toggle("has",!!u)}}return}
  if(t.id==="pq"){pq=t.value;const pos=t.selectionStart;render();const n=$("pq");if(n){n.focus();n.setSelectionRange(pos,pos)}}
 });
-document.addEventListener("toggle",e=>{if(e.target.id==="newp")npOpen=e.target.open},true);
+document.addEventListener("toggle",e=>{if(e.target.id==="newp")npOpen=e.target.open;if(e.target.open&&e.target.querySelectorAll)fitAll(e.target)},true);
+window.addEventListener("resize",()=>{fitAll($("view"));if(!$("drawer").hidden)fitAll($("dbox"))});
 /* heatmap hover tooltip */
 const hmTip=document.createElement("div");hmTip.className="hm-tip";hmTip.hidden=true;hmTip.setAttribute("role","tooltip");document.body.appendChild(hmTip);
 document.addEventListener("mouseover",e=>{const c=e.target.closest&&e.target.closest(".hm i[data-t]");if(!c){hmTip.hidden=true;return}
@@ -1006,7 +1020,7 @@ document.addEventListener("toggle",e=>{const d=e.target;if(d.matches&&d.matches(
 document.addEventListener("submit",e=>{
  const f=e.target;e.preventDefault();const v=Object.fromEntries(new FormData(f));
  if(f.id==="tform"){if(!v.t.trim())return;W.todos.push({id:uid(),t:v.t.trim(),due:v.due||"",proj:v.proj||"",done:false});save();render();$("tform").t.focus();return}
- if(f.id==="lform"){const p=projBy(dp);if(!v.t.trim())return;p.log.push({id:uid(),d:v.d||iso(today()),t:v.t.trim()});p.log.sort((a,b)=>a.d.localeCompare(b.d));save();$("dbox").innerHTML=vProjectDrawer(p);$("lform").t.focus();return}
+ if(f.id==="lform"){const p=projBy(dp);if(!v.t.trim())return;p.log.push({id:uid(),d:v.d||iso(today()),t:v.t.trim()});p.log.sort((a,b)=>a.d.localeCompare(b.d));save();drawProj(p);$("lform").t.focus();return}
  if(f.id==="cform"){if(!v.t.trim())return;W.cpd.push({id:uid(),date:v.date||iso(today()),t:v.t.trim(),type:v.type,h:Math.max(0,+v.h||0),planned:!!v.planned,comp:v.comp,note:(v.note||"").trim()});save();render();return}
  if(f.id==="tilform"){const tx=(v.t||"").trim();if(!tx)return;W.cpd.push({id:uid(),date:iso(today()),t:tx,type:"On the job",h:0.25,planned:false,comp:v.comp||"A1",note:"Today I learned",til:true});save();render();const n=document.querySelector('#tilform [name="t"]');n&&n.focus();return}
  if(f.id==="npform"){const name=(v.name||"").trim();if(!name)return;
