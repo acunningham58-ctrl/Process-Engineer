@@ -178,6 +178,47 @@ header.top .hx{min-width:0}
 .hm-stats{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:10px}
 .hm-stats div b{display:block;font:700 26px/1 "Barlow Condensed",sans-serif;color:var(--band)}
 .hm-stats div span{font-size:12.5px;color:var(--mute);font-weight:600}
+/* chartership: view switcher, overview, section map, section nav */
+.seg{display:inline-flex;gap:4px;background:var(--panel);border-radius:12px;padding:4px;box-shadow:var(--shadow);margin-bottom:16px;flex-wrap:wrap}
+.seg-b{border:0;background:none;border-radius:9px;padding:8px 14px;font-weight:700;color:var(--mute)}
+.seg-b[aria-selected="true"]{background:var(--acc);color:#fff}
+.seg-b:not([aria-selected="true"]):hover{background:var(--accBg);color:var(--accD)}
+.ov-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.ov-stats .pn{display:flex;flex-direction:column;gap:6px}
+.ov-stats b{font:700 34px/1 "Barlow Condensed",sans-serif;color:var(--band)}
+.ov-stats span{color:var(--mute);font-weight:600;font-size:13px}
+.ov-stats .pill{align-self:flex-start}
+.map-g+.map-g{margin-top:14px}
+.map-h{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin-bottom:6px}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.map-t{text-align:left;border:1px solid var(--line);background:var(--field);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;border-left:4px solid var(--line)}
+.map-t:hover{border-color:var(--acc);box-shadow:var(--shadow)}
+.map-t.cv0{border-left-color:var(--bad)}.map-t.cv1{border-left-color:var(--warn)}.map-t.cv2{border-left-color:var(--acc)}.map-t.cv3{border-left-color:var(--ok)}
+.map-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.map-n{font-weight:700;font-size:13.5px;line-height:1.3}
+.map-f{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;color:var(--mute)}
+.map-f>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.secnav{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 10px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;border-bottom:1px solid var(--line);margin-bottom:6px}
+.secnav-g{display:flex;gap:4px;align-items:center}
+.secnav-g b{font-size:11px;color:var(--mute);margin-right:2px}
+.secnav-b{border:1px solid var(--line);background:var(--field);border-radius:8px;padding:3px 7px;font-size:12px;font-weight:800;color:var(--mute)}
+.secnav-b.warn{background:var(--warnBg);color:var(--warn);border-color:transparent}.secnav-b.acc{background:var(--accBg);color:var(--accD);border-color:transparent}.secnav-b.ok{background:var(--okBg);color:var(--ok);border-color:transparent}
+.secnav-tools{margin-left:auto;display:flex;gap:6px}
+details.comp>summary .chev{color:var(--mute);transition:transform .15s}
+details.comp[open]>summary .chev{transform:rotate(180deg)}
+details.more summary{cursor:pointer;color:var(--accD);font-weight:700;margin-top:3px}
+details.more[open] summary{margin-bottom:3px}
+/* key learnings */
+.klf{display:flex;flex-direction:column;gap:8px}
+.klf textarea{min-height:58px}
+.klf-r{display:grid;grid-template-columns:140px 1fr 96px auto;gap:8px}
+.klw summary{cursor:pointer;color:var(--accD);font-weight:700}
+.klw textarea{margin-top:6px}
+.kl-t{display:block;font-weight:600}
+.kl-w{display:block;margin-top:2px}
+.kl-m{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}
+@media(max-width:1000px){.ov-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.klf-r{grid-template-columns:1fr 1fr}.secnav{position:static}.secnav-tools{margin-left:0}}
 /* coverage tracker */
 .pn h3 .r{margin-left:auto}
 .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px}
@@ -565,7 +606,7 @@ const GLYCOL_CAR={
  c:"The client needed a new glycol cooling system, and the project was at FEED (front-end engineering design) stage. The system had to cope with a range of heat loads and included chillers, pumps on a variable speed drive, and plate and shell-and-tube heat exchangers. A chemical engineer was needed to model the hydraulics, so that the pump duty, pipe sizes and control approach could be fixed before detailed design. [Add: rough size, e.g. design heat load in kW and glycol flow in m³/h.]",
  a:"I visited the site with the mechanical, piping, instrument and electrical engineers and collected data from the equipment nameplates. I built a hydraulic model of the proposed system in FloNet and ran it at each heat load the system sees. I calculated K values for the valves and fittings from vendor datasheets, and used the pump curves, design pressures and design flows as inputs. I applied the pump affinity laws (flow ∝ speed, head ∝ speed², power ∝ speed³) to find the operating points with the variable speed drive. To validate the model, I checked that the maximum flow sat within the pump curve and that the pressure never went above the pump's dead-head (zero-flow) pressure. I recorded the basis and assumptions as I worked, applied margins, and wrote the calculation up step by step for the concept report. I also took part in meetings with the chiller vendor on closed-loop control and adding a buffer tank, and with an environmental consultant on moving to natural refrigerants. [Add: who checked your calculation.]",
  r:"My hydraulic model and calculation went into the concept report, giving the client a checked basis for pump selection and pipe sizing at FEED. [Add: a decision it supported, e.g. pipe size chosen, pump and VSD selected, buffer tank agreed.] I learned how pipe diameter drives pressure drop, why control valves go on the pump discharge with a clear suction, and how to validate a model against vendor data. [Add: what happens next as the project moves on.]"};
-function fresh(){const d=JSON.parse(JSON.stringify(SEED));return Object.assign({v:1,tab:"today",start:"2025-09",mentor:"",target:"",steps:{0:true},projects:[],todos:[],cc:{},cpd:[],plan:[],read:{},learned:{},quiz:{},pred:{},rev:{},mixS:{n:0,r:0},pick:null,showDone:false,tmpl:[],pf:"all"},d,{tab:"today"})}
+function fresh(){const d=JSON.parse(JSON.stringify(SEED));return Object.assign({v:1,tab:"today",start:"2025-09",mentor:"",target:"",steps:{0:true},projects:[],todos:[],cc:{},cpd:[],plan:[],read:{},learned:{},quiz:{},pred:{},rev:{},mixS:{n:0,r:0},pick:null,showDone:false,tmpl:[],pf:"all",kl:[]},d,{tab:"today"})}
 let W;
 function load(){let d=null;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}const f=fresh();W=d&&typeof d==="object"?Object.assign(f,d):f;
  /* fill AI-drafted CAR notes into saved projects whose notes are still empty (never overwrites your own words) */
@@ -580,6 +621,8 @@ function load(){let d=null;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){
   W.exV=1;if(d)save()}
  /* one-off (v2): AI draft CAR notes for the glycol cooling FEED, only if its notes are still empty */
  if((W.carV||0)<2){const p=W.projects.find(x=>x.id==="p2");if(p&&!words(p.c)&&!words(p.a)&&!words(p.r)){Object.assign(p,GLYCOL_CAR,{ai:true})}W.carV=2;if(d)save()}
+ /* one-off: move any earlier TILs out of the CPD log into the key learnings library */
+ if(!W.klV){W.kl=Array.isArray(W.kl)?W.kl:[];W.cpd.filter(c=>c.til).forEach(c=>W.kl.push({id:c.id,date:c.date||"",t:c.t||"",src:c.src||"My own work",proj:c.proj||"",comp:c.comp||"",why:c.why||""}));W.cpd=W.cpd.filter(c=>!c.til);W.klV=1;if(d)save()}
  /* one-off: blank template placeholders */
  if(!W.tmplV){if(!Array.isArray(W.tmpl))W.tmpl=[];if(!W.tmpl.length)W.tmpl=TMPL_SEED.map(([cat,name],i)=>({id:"tm"+(i+1),cat,name,ref:"",link:""}));W.tmplV=1;if(d)save()}
  W.projects.forEach(p=>{if(!Array.isArray(p.tpl))p.tpl=[]})}
@@ -622,7 +665,7 @@ function nextStep(){
 function actMap(){
  const m={},add=(d,k)=>{if(!d||!/^\d{4}-\d{2}-\d{2}/.test(d))return;d=d.slice(0,10);const o=m[d]||(m[d]={log:0,cpd:0,learn:0,til:0,n:0});o[k]++;o.n++};
  W.projects.forEach(p=>p.log.forEach(l=>add(l.d,"log")));
- W.cpd.forEach(c=>add(c.date,c.til?"til":/^Topic: /.test(c.t||"")?"learn":"cpd"));
+ W.cpd.forEach(c=>add(c.date,c.til?"til":/^Topic: /.test(c.t||"")?"learn":"cpd"));(W.kl||[]).forEach(c=>add(c.date,"til"));
  return m;
 }
 const dayAdd=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
@@ -633,7 +676,7 @@ function weekStreak(m){
  while(has(w)){n++;w=dayAdd(w,-7)}
  return n;
 }
-const ACTN={log:["log entry","log entries"],cpd:["CPD entry","CPD entries"],learn:["topic learned","topics learned"],til:["TIL","TILs"]};
+const ACTN={log:["log entry","log entries"],cpd:["CPD entry","CPD entries"],learn:["topic learned","topics learned"],til:["key learning","key learnings"]};
 const actTxt=o=>Object.keys(ACTN).filter(k=>o[k]).map(k=>o[k]+" "+ACTN[k][o[k]===1?0:1]).join(", ");
 function vHeat(){
  const m=actMap(),WK=52,t0=today(),end=monOf(t0),start=dayAdd(end,-(WK-1)*7),ti=iso(t0);
@@ -648,7 +691,7 @@ function vHeat(){
  return `<section class="pn w4"><h3>📈 Activity<span class="r small muted" style="font:600 12.5px Inter,sans-serif;text-transform:none;letter-spacing:0">Last 12 months</span></h3>
   <div class="hm-stats"><div><b>${total}</b><span>things logged</span></div><div><b>${days}</b><span>active days</span></div><div><b>${weekStreak(m)}</b><span>week streak</span></div><div><b>${best?best.n:0}</b><span>busiest day${best?" ("+esc(fmtD(best.k))+")":""}</span></div></div>
   <div class="hm-wrap" id="hmwrap"><div class="hm" style="--wk:${WK}" role="img" aria-label="Activity over the last 12 months: ${total} things logged on ${days} days. A list follows.">${months}<span class="dl" style="grid-row:2">Mon</span><span class="dl" style="grid-row:4">Wed</span><span class="dl" style="grid-row:6">Fri</span>${cells}</div></div>
-  <div class="hm-leg">Less <i style="background:var(--h0)"></i><i style="background:var(--h1)"></i><i style="background:var(--h2)"></i><i style="background:var(--h3)"></i><i style="background:var(--h4)"></i> More<span style="margin-left:auto">Counts project log entries, CPD, topics learned and TILs.</span></div>
+  <div class="hm-leg">Less <i style="background:var(--h0)"></i><i style="background:var(--h1)"></i><i style="background:var(--h2)"></i><i style="background:var(--h3)"></i><i style="background:var(--h4)"></i> More<span style="margin-left:auto">Counts project log entries, CPD, topics learned and key learnings.</span></div>
   <details style="margin-top:8px"><summary class="small" style="cursor:pointer;font-weight:700">Show as a list</summary>${recent.length?`<ul class="til-l">${recent.slice(0,20).map(k=>`<li><span class="d">${esc(fmtD(k))}</span><span>${esc(actTxt(m[k]))}</span></li>`).join("")}</ul>${recent.length>20?`<p class="small muted">…and ${recent.length-20} more days.</p>`:""}`:`<p class="small muted">Nothing with a date yet. Add dates to log entries and CPD to fill this in.</p>`}</details></section>`;
 }
 function vBrief(){
@@ -664,15 +707,34 @@ function vBrief(){
   ["🛠️",act.length?`<b>${act.length}</b> active project${act.length>1?"s":""}.${stale?` <button class="linkb" data-act="popen" data-id="${stale.p.id}">${esc(stale.p.name)}</button> has had the least attention (${ago(stale.d)}).`:""}`:"No active projects. Log one when work starts."],
   ["🎓",`Coverage: <b>${strong}</b> strong${thin.length?`, thin: ${thin.join(", ")}`:""}${gaps.length?`, <span style="color:var(--bad);font-weight:700">gaps: ${gaps.join(", ")}</span>`:""}. <button class="linkb" data-act="gotrk">Open tracker</button>`],
   ["🧠",`This week's topic: <button class="linkb" data-act="gotopic" data-id="${tp.id}">${esc(tp.t)}</button> (${qd}/3 quiz${W.learned[tp.id]?", learned ✓":""}).`],
-  ["📈",thisWk?`<b>${thisWk}</b> thing${thisWk>1?"s":""} logged this week. Streak: <b>${weekStreak(m)}</b> week${weekStreak(m)===1?"":"s"}.`:`Nothing logged yet this week. A quick TIL keeps the streak going.`]];
+  ["📈",thisWk?`<b>${thisWk}</b> thing${thisWk>1?"s":""} logged this week. Streak: <b>${weekStreak(m)}</b> week${weekStreak(m)===1?"":"s"}.`:`Nothing logged yet this week. A quick key learning keeps the streak going.`]];
  return `<section class="pn w2"><h3>☕ Morning brief</h3><ul class="brief">${items.map(([i,t])=>`<li><span class="bi" aria-hidden="true">${i}</span><span>${t}</span></li>`).join("")}</ul></section>`;
 }
+/* key learnings: knowledge picked up from seniors, vendors, site or your own work. Kept in their own library (W.kl); a competence tag is optional. */
+const LSRC=["Senior engineer","Lead or mentor","Vendor","Site or operators","Course or reading","My own work"];
+const klItem=(c,showProj)=>{const p=c.proj&&projBy(c.proj);return `<li><span class="d">${esc(fmtD(c.date))}</span><span style="flex:1;min-width:0"><b class="kl-t">${esc(c.t)}</b>${c.why?`<span class="small muted kl-w">↳ ${esc(c.why)}</span>`:""}<span class="kl-m"><span class="pill">${esc(c.src||"My own work")}</span>${c.comp?ccChip(c.comp):""}${showProj&&p?` <button class="linkb small" data-act="popen" data-id="${p.id}">📁 ${esc(p.name)}</button>`:""}</span></span><button class="x" data-act="kldel" data-id="${c.id}" aria-label="Delete: ${esc(c.t)}">×</button></li>`};
+const klAll=()=>(W.kl||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
 function vTil(){
- const tils=W.cpd.filter(c=>c.til).sort((a,b)=>String(b.date).localeCompare(String(a.date))||0).slice(0,6);
- return `<section class="pn w2"><h3>💡 Today I learned</h3>
-  <form id="tilform" class="tilf"><input type="text" name="t" placeholder="One thing you learned today…" aria-label="Today I learned" required><select name="comp" aria-label="Competence">${COMP.map(x=>`<option value="${x.c}" ${x.c==="A1"?"selected":""}>${x.c}</option>`).join("")}</select><button class="btn">Save</button></form>
-  <p class="small muted" style="margin:6px 0 0">Saved to your CPD log as 15 minutes of on-the-job learning.</p>
-  ${tils.length?`<ul class="til-l">${tils.map(c=>`<li><span class="d">${esc(fmtD(c.date))}</span><span style="flex:1">${esc(c.t)}</span>${ccChip(c.comp)}<button class="x" data-act="cdel" data-id="${c.id}" aria-label="Delete: ${esc(c.t)}">×</button></li>`).join("")}</ul>`:`<p class="empty">No TILs yet. Small notes add up, and they're great evidence for A1.</p>`}</section>`;
+ const kl=klAll().slice(0,4);
+ return `<section class="pn w2"><h3>💡 Key learnings<button class="btn sm ghost r" data-act="golib">All ${klAll().length} →</button></h3>
+  <form id="tilform" class="klf">
+   <textarea name="t" rows="2" placeholder="What did you learn? e.g. a senior engineer said keep control valves on the pump discharge, never the suction" aria-label="Key learning" required></textarea>
+   <div class="klf-r"><select name="src" aria-label="Who or where from">${LSRC.map(s=>`<option>${esc(s)}</option>`).join("")}</select>
+   <select name="proj" aria-label="Project"><option value="">No project</option>${W.projects.filter(p=>p.status!=="done").concat(W.projects.filter(p=>p.status==="done")).map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select>
+   <select name="comp" aria-label="Competence tag (optional)" title="Optional: tag a competence"><option value="">No tag</option>${COMP.map(x=>`<option value="${x.c}">${x.c}</option>`).join("")}</select><button class="btn">Save</button></div>
+   <details class="klw"><summary class="small">＋ Why it matters / how I'll use it</summary><textarea name="why" rows="2" placeholder="Optional: the reason behind it, or where you'll apply it" aria-label="Why it matters"></textarea></details>
+  </form>
+  <p class="small muted" style="margin:6px 0 0">Saved to your learnings library. Tagging a competence is optional. Use roles, not names.</p>
+  ${kl.length?`<ul class="til-l">${kl.map(c=>klItem(c,true)).join("")}</ul>`:`<p class="empty">Nothing yet. When someone drops a bit of knowledge, capture it here.</p>`}</section>`;
+}
+let klq="";
+function vKLib(){
+ const all=klAll(),f=W.klf||"all",ql=klq.trim().toLowerCase();
+ const ls=all.filter(c=>(f==="all"||(c.src||"My own work")===f)&&(!ql||(c.t+" "+(c.why||"")+" "+((c.proj&&projBy(c.proj)||{}).name||"")).toLowerCase().includes(ql)));
+ const cnt=s=>all.filter(c=>(c.src||"My own work")===s).length,byM={};ls.forEach(c=>{const k=String(c.date||"").slice(0,7)||"No date";(byM[k]=byM[k]||[]).push(c)});
+ return `<section class="pn w4" id="klib"><h3>📌 Key learnings library<span class="r small muted" style="font:600 12.5px Inter,sans-serif;text-transform:none;letter-spacing:0">${all.length} saved</span></h3>
+  <div class="pbar"><button class="chip" data-act="klf" data-k="all" aria-pressed="${f==="all"}">All (${all.length})</button>${LSRC.filter(cnt).map(s=>`<button class="chip" data-act="klf" data-k="${esc(s)}" aria-pressed="${f===s}">${esc(s)} (${cnt(s)})</button>`).join("")}<input type="text" id="klq" value="${esc(klq)}" placeholder="🔍 Search learnings…" aria-label="Search learnings"></div>
+  ${ls.length?Object.keys(byM).map(k=>`<div class="small" style="font-weight:800;color:var(--band);margin-top:10px">${k==="No date"?k:MON[+k.slice(5,7)-1]+" "+k.slice(0,4)}</div><ul class="til-l" style="margin-top:2px">${byM[k].map(c=>klItem(c,true)).join("")}</ul>`).join(""):`<p class="empty">${all.length?"No learnings match.":"No learnings yet. Capture them from the Today page."}</p>`}</section>`;
 }
 function vToday(){
  const m=monthsIn(),tw=totalWords(),st=COMP.filter(x=>ccOf(x.c).st>0).length,tp=weekTopic(),act=W.projects.filter(p=>p.status==="active");
@@ -765,6 +827,7 @@ function vProjectDrawer(p){
  <label class="f" for="pf-c">Context: the problem and why a chemical engineer was needed</label><textarea id="pf-c" data-pf="c">${esc(p.c)}</textarea>
  <label class="f" for="pf-a">Action: what I did, methods and equations, how I checked it</label><textarea id="pf-a" data-pf="a" style="min-height:110px">${esc(p.a)}</textarea>
  <label class="f" for="pf-r">Result: outcome and what I learned</label><textarea id="pf-r" data-pf="r">${esc(p.r)}</textarea></div>
+ ${(()=>{const kl=klAll().filter(c=>c.proj===p.id);return kl.length?`<div class="sec"><h4>Key learnings from this project</h4><ul class="til-l">${kl.map(c=>klItem(c,false)).join("")}</ul></div>`:""})()}
  <div class="sec"><h4>Log</h4><form class="row" id="lform"><input type="date" name="d" value="${iso(today())}" aria-label="Date" style="max-width:150px"><input type="text" name="t" placeholder="What I did today…" aria-label="Log entry" required><button class="btn sm">Add</button></form>
  <ul class="list">${[...p.log].reverse().map(l=>`<li><span class="pill">${esc(fmtD(l.d)||"No date")}</span><span class="t">${esc(l.t)}</span><button class="x" data-act="ldel" data-id="${l.id}" aria-label="Delete log entry">×</button></li>`).join("")||`<li class="empty">No entries yet.</li>`}</ul></div>
  <div class="sec row"><button class="btn danger sm" data-act="pdel">Delete project</button></div>`;
@@ -804,7 +867,7 @@ function vDone(x,tagged){
 }
 function vComp(x){
  const s=ccOf(x.c),w=words(s.text),tagged=W.projects.filter(p=>p.comps.includes(x.c));
- return `<details class="comp" data-c="${x.c}" ${openSet.has(x.c)?"open":""}><summary>${ccChip(x.c)}<span class="ttl">${esc(x.t)}</span><span class="wc" id="wc-${x.c}">${w} words</span><span class="pill ${STC[s.st]}">${ST[s.st]}</span></summary>
+ return `<details class="comp" data-c="${x.c}" ${openSet.has(x.c)?"open":""}><summary>${ccChip(x.c)}<span class="ttl">${esc(x.t)}</span>${(()=>{const v=covOf(x.c);return `<span class="pill ${COVC[v.lv]}" title="Coverage from your projects and CPD">${COV[v.lv]}</span>`})()}<span class="wc" id="wc-${x.c}">${w} words</span><span class="pill ${STC[s.st]}">${ST[s.st]}</span><span class="chev" aria-hidden="true">▾</span></summary>
  <div class="cbody"><div class="need">${esc(x.need)}</div>
  ${vDone(x,tagged)}
  <p class="hint muted">💡 ${esc(x.hint)}</p>
@@ -843,7 +906,8 @@ function vTracker(){
  if(view==="list")return head+`<div class="tscroll"><table class="trk"><thead><tr><th scope="col">Section</th><th scope="col">Coverage</th><th scope="col">Projects that cover it</th><th scope="col">CPD</th><th scope="col">Next step</th></tr></thead><tbody>
   ${rows.map(({x,v})=>{const s=ccOf(x.c);return `<tr><th scope="row"><button class="linkb nolink" data-act="gocomp" data-c="${x.c}">${ccChip(x.c)} <span>${esc(x.t)}</span></button></th>
   <td><span class="pill ${COVC[v.lv]}">${COV[v.lv]}</span></td>
-  <td>${v.ps.length?v.ps.map(p=>`<button class="linkb" data-act="popen" data-id="${p.id}">${p.id===s.main?"★ ":""}${esc(p.name)}</button>${p.status!=="done"?` <span class="small muted">(${esc(STN[p.status]||"")})</span>`:""}`).join("<br>"):`<span class="muted">None yet</span>`}</td>
+  <td>${(()=>{if(!v.ps.length)return `<span class="muted">None yet</span>`;const m=v.ps.find(p=>p.id===s.main),rest=v.ps.filter(p=>p!==m),one=p=>`<button class="linkb" data-act="popen" data-id="${p.id}">${p.id===s.main?"★ ":""}${esc(p.name)}</button>${p.status!=="done"?` <span class="small muted">(${esc(STN[p.status]||"")})</span>`:""}`;
+   const first=m||rest.shift();return `${one(first)}${rest.length?`<details class="more"><summary class="small">+ ${rest.length} more</summary>${rest.map(one).join("<br>")}</details>`:""}`})()}</td>
   <td>${v.cpd.length?`${v.cpd.length} ${v.cpd.length===1?"entry":"entries"}${v.h?`<br><span class="small muted">${+v.h.toFixed(1)} h</span>`:""}`:`<span class="muted">–</span>`}</td>
   <td class="small">${esc(covNext(x,v))}</td></tr>`}).join("")}</tbody></table></div>
   <p class="small muted" style="margin:8px 0 0">★ = main example. Click a section to open it, or a project to open its notes.</p></section>`;
@@ -855,28 +919,40 @@ function vTracker(){
 }
 function vCC(){
  const tw=totalWords(),cnt=[0,0,0,0];COMP.forEach(x=>cnt[ccOf(x.c).st]++);
- const withMain=COMP.filter(x=>ccOf(x.c).main).length;
+ const withMain=COMP.filter(x=>ccOf(x.c).main).length,started=18-cnt[0];
  const band=tw<3500?"warn":tw>4300?"bad":"ok";
- return `<div class="hello"><h2>🎓 Chartership</h2><div class="rsub">Chartered Chemical Engineer · Competence and Commitment (C&C) report</div></div>
- <div class="grid">
-  <section class="pn w2"><h3>📊 Progress</h3>
-   <div class="row" style="justify-content:space-between"><b>${tw.toLocaleString()} words</b><span class="pill ${band}">${tw<3500?(3500-tw).toLocaleString()+" to go":tw>4300?(tw-4300).toLocaleString()+" over the limit":"Within 3,500–4,300"}</span></div>
-   <div class="bar" style="margin:8px 0 4px"><i style="width:${Math.min(100,tw/4300*100)}%;background:${band==="bad"?"var(--bad)":"var(--acc)"}"></i></div>
-   <p class="small muted">Aim for each of the 18 sections to be roughly the same length: about 200–240 words.</p>
-   <div class="chips">${ST.map((n,i)=>`<span class="pill ${STC[i]}">${n}: ${cnt[i]}</span>`).join("")}<span class="pill acc">Main example chosen: ${withMain}/18</span></div>
-   <div class="row" style="margin-top:12px;flex-wrap:wrap"><button class="btn ghost sm" data-act="copyall">📋 Copy full draft</button><button class="btn ghost sm" data-act="dlall">⬇️ Download as text</button><span class="small muted" id="cpinfo"></span></div>
-  </section>
+ const cov=COMP.map(x=>({x,v:covOf(x.c)})),cn=[0,0,0,0];cov.forEach(r=>cn[r.v.lv]++);
+ const view=["overview","sections","tracker"].includes(W.ccv)?W.ccv:"overview";
+ const tabs=[["overview","🧭 Overview"],["sections","✍️ Write sections"],["tracker","📊 Tracker"]];
+ const head=`<div class="hello"><h2>🎓 Chartership</h2><div class="rsub">Chartered Chemical Engineer · Competence and Commitment (C&C) report</div></div>
+ <div class="seg" role="tablist" aria-label="Chartership views">${tabs.map(([k,n])=>`<button role="tab" class="seg-b" data-act="ccv" data-k="${k}" aria-selected="${view===k}">${n}</button>`).join("")}</div>`;
+ if(view==="tracker")return head+`<div class="grid">${vTracker()}</div>`;
+ if(view==="sections")return head+`
+ <div class="secnav">${SECS.map(sc=>`<span class="secnav-g"><b>${esc(sc.k==="P"?"POR":sc.k)}</b>${COMP.filter(x=>x.s===sc.k).map(x=>{const s=ccOf(x.c);return `<button class="secnav-b ${STC[s.st]}" data-act="jump" data-c="${x.c}" title="${esc(x.t)}: ${ST[s.st]}">${esc(x.c)}</button>`}).join("")}</span>`).join("")}
+  <span class="secnav-tools"><button class="btn ghost sm" data-act="allopen">Expand all</button><button class="btn ghost sm" data-act="allclose">Collapse all</button></span></div>
+ ${SECS.map(sc=>`<div class="sech"><h3>${esc(sc.n)}</h3></div>${sc.d?`<p class="small muted" style="margin:-6px 0 10px">${esc(sc.d)}</p>`:""}${COMP.filter(x=>x.s===sc.k).map(vComp).join("")}`).join("")}`;
+ return head+`
+ <div class="ov-stats">
+  <div class="pn"><b>${tw.toLocaleString()}</b><span>words drafted</span><div class="bar"><i style="width:${Math.min(100,tw/4300*100)}%;background:${band==="bad"?"var(--bad)":"var(--acc)"}"></i></div><span class="pill ${band}">${tw<3500?(3500-tw).toLocaleString()+" to go":tw>4300?(tw-4300).toLocaleString()+" over":"In range"}</span></div>
+  <div class="pn"><b>${started}/18</b><span>sections started</span><div class="bar"><i style="width:${started/18*100}%"></i></div><span class="small muted">${cnt[3]} checked · ${cnt[2]} drafted</span></div>
+  <div class="pn"><b>${cn[3]}/18</b><span>strongly covered</span><div class="bar"><i style="width:${cn[3]/18*100}%"></i></div><span class="small muted">${cn[1]} thin · ${cn[0]} gaps</span></div>
+  <div class="pn"><b>${withMain}/18</b><span>main examples chosen</span><div class="bar"><i style="width:${withMain/18*100}%"></i></div><span class="small muted">Aim ~200–240 words each</span></div>
+ </div>
+ <section class="pn"><h3>🗺️ Section map<span class="r small muted" style="font:600 12.5px Inter,sans-serif;text-transform:none;letter-spacing:0">Click a section to write it</span></h3>
+  ${SECS.map(sc=>`<div class="map-g"><div class="map-h">${esc(sc.n)}</div><div class="map">${COMP.filter(x=>x.s===sc.k).map(x=>{const s=ccOf(x.c),v=covOf(x.c),w=words(s.text),m=s.main&&projBy(s.main);return `<button class="map-t cv${v.lv}" data-act="gocomp" data-c="${x.c}"><span class="map-top">${ccChip(x.c)}<span class="pill ${COVC[v.lv]}">${COV[v.lv]}</span></span><span class="map-n">${esc(x.t)}</span><span class="map-f"><span>${m?"★ "+esc(m.name.length>34?m.name.slice(0,33)+"…":m.name):"No main example"}</span><span class="pill ${STC[s.st]}">${w?w+" words":ST[s.st]}</span></span></button>`}).join("")}</div></div>`).join("")}
+ </section>
+ <div class="grid" style="margin-top:16px">
   <section class="pn w2"><h3>🧭 My route</h3>
    <div class="two"><div><label class="f" for="mentor">Mentor</label><input type="text" id="mentor" data-set="mentor" value="${esc(W.mentor)}" placeholder="Not found yet"></div><div><label class="f" for="target">Target to apply</label><input type="month" id="target" data-set="target" value="${esc(W.target)}"></div></div>
    <ul class="list steps" style="margin-top:8px">${STEPS.map((s,i)=>`<li class="${W.steps[i]?"done":""}"><input type="checkbox" data-act="step" data-i="${i}" ${W.steps[i]?"checked":""} aria-label="${esc(s)}"><span class="t">${i+1}. ${esc(s)}</span></li>`).join("")}</ul>
   </section>
-  <section class="pn w4"><details><summary style="cursor:pointer"><b>📏 IChemE's do's and don'ts</b> <span class="small muted">(from the 2027 guidance for applicants)</span></summary>
-   <div class="dos" style="margin-top:10px"><div><b style="color:var(--ok)">Do</b><ul><li>Keep to 3,500–4,300 words, sections roughly equal</li><li>Write "I", and make your own actions clear</li><li>Use Context-Action-Result (CAR) or STAR</li><li>One main in-depth example per section, plus 1–2 supporting ones</li><li>Explain why a chemical engineer was needed, and name methods and equations</li><li>Say how you validated any model</li><li>Explain abbreviations the first time</li><li>Make your CV (2 pages max) match the report, and name your employer in each example</li><li>Get your employer's permission to use the examples</li></ul></div>
-   <div><b style="color:var(--bad)">Don't</b><ul><li>Use "we" or "they", or the passive voice</li><li>Exaggerate your role. You'll be asked about it at interview</li><li>Spend too long on background</li><li>Talk in generalities ("I've worked on many projects…")</li><li>Copy anyone else's wording</li><li>Use AI to write whole examples. Only use it to tidy a sentence, and declare any AI use</li><li>Include confidential client information</li></ul></div></div></details></section>
-  ${vTracker()}
- </div>
- ${SECS.map(sc=>`<div class="sech"><h3>${esc(sc.n)}</h3></div>${sc.d?`<p class="small muted" style="margin-top:-6px">${esc(sc.d)}</p>`:""}${COMP.filter(x=>x.s===sc.k).map(vComp).join("")}`).join("")}
- <section class="pn" style="margin-top:20px"><h3>🔗 Useful links</h3><div class="res">${["guide","chartered","mentor","cpd","mcp","code","ethics"].map(k=>`<a href="${RES[k][1]}" target="_blank" rel="noopener">${esc(RES[k][0])}<span>${esc(RES[k][2])}</span></a>`).join("")}</div></section>`;
+  <section class="pn w2"><h3>📏 IChemE's do's and don'ts</h3>
+   <div class="dos"><div><b style="color:var(--ok)">Do</b><ul><li>Keep to 3,500–4,300 words, sections roughly equal</li><li>Write "I", and make your own actions clear</li><li>Use Context-Action-Result (CAR) or STAR</li><li>One main in-depth example per section, plus 1–2 supporting ones</li><li>Explain why a chemical engineer was needed, and name methods and equations</li><li>Say how you validated any model</li><li>Explain abbreviations the first time</li><li>Make your CV (2 pages max) match the report, and name your employer in each example</li><li>Get your employer's permission to use the examples</li></ul></div>
+   <div><b style="color:var(--bad)">Don't</b><ul><li>Use "we" or "they", or the passive voice</li><li>Exaggerate your role. You'll be asked about it at interview</li><li>Spend too long on background</li><li>Talk in generalities ("I've worked on many projects…")</li><li>Copy anyone else's wording</li><li>Use AI to write whole examples. Only use it to tidy a sentence, and declare any AI use</li><li>Include confidential client information</li></ul></div></div>
+   <div class="row" style="margin-top:14px;flex-wrap:wrap"><button class="btn ghost sm" data-act="copyall">📋 Copy full draft</button><button class="btn ghost sm" data-act="dlall">⬇️ Download as text</button><span class="small muted" id="cpinfo"></span></div>
+  </section>
+  <section class="pn w4"><h3>🔗 Useful links</h3><div class="res" style="columns:2;column-gap:24px">${["guide","chartered","mentor","cpd","mcp","code","ethics"].map(k=>`<a href="${RES[k][1]}" target="_blank" rel="noopener" style="break-inside:avoid">${esc(RES[k][0])}<span>${esc(RES[k][2])}</span></a>`).join("")}</div></section>
+ </div>`;
 }
 function vTopic(tp){
  const head=`<div class="topic"><h4>${esc(tp.t)}</h4><div class="why">🔗 ${tp.tr==="work"?"Linked to: ":""}${esc(tp.why)}</div>`;
@@ -912,6 +988,7 @@ function vLearn(){
   <section class="pn"><h3>📈 CPD</h3><div class="stat"><b>${+hy.toFixed(1)}</b><span>hours in ${yr}</span></div><div class="stat" style="margin-top:10px"><b>${+cpd12().toFixed(1)}</b><span>hours, last 12 months</span></div><p class="small muted">Planned ${+pl.toFixed(1)} h · unplanned ${+un.toFixed(1)} h</p></section>
   <section class="pn w4" id="mixcard">${vMix()}</section>
   <section class="pn w4"><h3>🗂️ All topics <span class="pill acc r">${Object.keys(W.learned).length}/${TOP.length} learned</span></h3>${TRACKS.map(([k,n])=>{const ts=TOP.filter(t=>t.tr===k);return `<h4 style="margin:14px 0 8px;font-size:14px;color:var(--band)">${esc(n)} · ${ts.filter(t=>W.learned[t.id]).length}/${ts.length}</h4><div class="tgrid">${ts.map(t=>`<button class="tbtn" data-act="gotopic" data-id="${t.id}" aria-current="${t.id===tp.id}">${esc(t.t)}${W.learned[t.id]?`<span class="tk" aria-label="learned">✓</span>`:""}</button>`).join("")}</div>`}).join("")}</section>
+  ${vKLib()}
   <section class="pn w4"><h3>📝 CPD log</h3>
    <form id="cform"><div class="cpdf"><input type="date" name="date" value="${iso(today())}" aria-label="Date"><input type="text" name="t" placeholder="What I did (course, webinar, reading, on-the-job learning)…" aria-label="Activity" required><select name="type" aria-label="Type">${CPDT.map(x=>`<option>${x}</option>`).join("")}</select><input type="number" name="h" min="0" step="0.5" value="1" aria-label="Hours"></div>
    <div class="cpdf2"><input type="text" name="note" placeholder="How I'll use it at work (optional)" aria-label="Reflection"><select name="comp" aria-label="Counts towards"><option value="A1">A1 · technical</option><option value="E4">E4 · personal/professional</option><option value="A1,E4">Both</option></select><label class="row small"><input type="checkbox" name="planned" checked> Planned</label><button class="btn">Add</button></div></form>
@@ -959,7 +1036,12 @@ document.addEventListener("click",e=>{
  else if(a==="npc"||a==="npt"){const s=a==="npc"?npC:npT,v=a==="npc"?t.dataset.c:id;s.has(v)?s.delete(v):s.add(v);t.setAttribute("aria-pressed",s.has(v));return}
  else if(a==="pfilt"){W.pf=t.dataset.k}
  else if(a==="theme"){const n=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",n);try{localStorage.setItem("eng-hub-theme",n)}catch(e){}render();return}
- else if(a==="gotrk"){W.tab="cc";save();render();const tr=$("tracker");tr&&tr.scrollIntoView({block:"start"});return}
+ else if(a==="golib"){W.tab="learn";save();render();const l=$("klib");l&&l.scrollIntoView({block:"start"});return}
+ else if(a==="klf"){W.klf=t.dataset.k;save();render();const l=$("klib");l&&l.scrollIntoView({block:"start"});return}
+ else if(a==="jump"){const c=t.dataset.c;openSet.add(c);const el=document.querySelector(`details.comp[data-c="${c}"]`);if(el){el.open=true;el.scrollIntoView({block:"start"})}return}
+ else if(a==="allopen"||a==="allclose"){document.querySelectorAll("details.comp").forEach(d=>{d.open=a==="allopen"});return}
+ else if(a==="ccv"){W.ccv=t.dataset.k;save();render();window.scrollTo(0,0);return}
+ else if(a==="gotrk"){W.tab="cc";W.ccv="tracker";save();render();const tr=$("tracker");tr&&tr.scrollIntoView({block:"start"});return}
  else if(a==="trv"){W.trv=t.dataset.k;save();render();const tr=$("tracker");tr&&tr.scrollIntoView({block:"start"});return}
  else if(a==="mtog"){const p=projBy(id),c=t.dataset.c;if(!p)return;p.comps=p.comps.includes(c)?p.comps.filter(x=>x!==c):[...p.comps,c];
   if(!p.comps.includes(c)){const s=ccOf(c);if(s.main===id)s.main="";s.supp=s.supp.filter(x=>x!==id)}
@@ -970,7 +1052,7 @@ document.addEventListener("click",e=>{
  else if(a==="ldel"){const p=projBy(dp);p.log=p.log.filter(l=>l.id!==id);save();drawProj(p);return}
  else if(a==="pdel"){const p=projBy(dp);if(!confirm("Delete \""+p.name+"\"? This can't be undone."))return;W.projects=W.projects.filter(x=>x.id!==dp);Object.values(W.cc).forEach(s=>{if(s.main===dp)s.main="";s.supp=s.supp.filter(x=>x!==dp)});W.todos.forEach(x=>{if(x.proj===dp)x.proj=""});save();closeDrawer();return}
  else if(a==="gotopic"){W.pick=id;W.tab="learn";save();render();window.scrollTo(0,0);return}
- else if(a==="gocomp"){W.tab="cc";openSet.add(t.dataset.c);save();render();const el=document.querySelector(`details.comp[data-c="${t.dataset.c}"]`);if(el){el.scrollIntoView({block:"start"});const ta=el.querySelector("textarea");ta&&ta.focus({preventScroll:true})}return}
+ else if(a==="gocomp"){W.tab="cc";W.ccv="sections";openSet.add(t.dataset.c);save();render();const el=document.querySelector(`details.comp[data-c="${t.dataset.c}"]`);if(el){el.scrollIntoView({block:"start"});const ta=el.querySelector("textarea");ta&&ta.focus({preventScroll:true})}return}
  else if(a==="csupp"){const s=ccOf(t.dataset.c);s.supp=s.supp.includes(id)?s.supp.filter(x=>x!==id):[...s.supp,id];save();t.setAttribute("aria-pressed",s.supp.includes(id));return}
  else if(a==="quiz"){W.quiz[t.dataset.k]=+t.dataset.j}
  else if(a==="reveal"){W.rev[id]=1}
@@ -978,7 +1060,8 @@ document.addEventListener("click",e=>{
  else if(a==="mixans"){const n=+t.dataset.n,j=+t.dataset.j;if(MIX&&MIX.ans[n]===undefined){MIX.ans[n]=j;const x=MIX.qs[n];W.mixS=W.mixS||{n:0,r:0};W.mixS.n++;if(j===TBY[x.id].qs[x.i][2])W.mixS.r++}save();$("mixcard").innerHTML=vMix();return}
  else if(a==="qreset"){Object.keys(W.quiz).forEach(k=>{if(k.startsWith(id+"-"))delete W.quiz[k]})}
  else if(a==="learned"){const tp=TBY[id];W.learned[id]=iso(today());W.cpd.push({id:uid(),date:iso(today()),t:"Topic: "+tp.t,type:"Reading",h:0.5,planned:true,comp:"A1",note:"Linked to "+tp.why});}
- else if(a==="cdel"){W.cpd=W.cpd.filter(x=>x.id!==id)}
+ else if(a==="kldel"){W.kl=(W.kl||[]).filter(x=>x.id!==id);if(dp&&!$("drawer").hidden){save();render();drawProj(projBy(dp));return}}
+ else if(a==="cdel"){W.cpd=W.cpd.filter(x=>x.id!==id);if(dp&&!$("drawer").hidden){save();render();drawProj(projBy(dp));return}}
  else if(a==="pldel"){W.plan=W.plan.filter(x=>x.id!==id)}
  else if(a==="rd"){const i=t.dataset.i;W.read[i]=((W.read[i]||0)+1)%3}
  else if(a==="copyall"){const txt=fullDraft();(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{$("cpinfo").textContent="Copied ✓"},()=>{download("cc-report-draft.txt",txt,"text/plain");$("cpinfo").textContent="Downloaded instead"});return}
@@ -1006,6 +1089,7 @@ document.addEventListener("input",e=>{
  if(t.dataset.pred){W.pred[t.dataset.pred]=t.value;save()}
  if(t.dataset.tm){const tm=W.tmpl.find(x=>x.id===t.dataset.id);if(!tm)return;tm[t.dataset.tm]=t.value;save();
   if(t.dataset.tm==="link"){const u=safeUrl(t.value),o=$("tmo-"+tm.id);if(o){if(u){o.href=u;o.target="_blank";o.rel="noopener";o.removeAttribute("aria-disabled")}else{o.removeAttribute("href");o.setAttribute("aria-disabled","true")}o.closest(".tcard").classList.toggle("has",!!u)}}return}
+ if(t.id==="klq"){klq=t.value;const pos=t.selectionStart;render();const n=$("klq");if(n){n.focus();n.setSelectionRange(pos,pos)}return}
  if(t.id==="pq"){pq=t.value;const pos=t.selectionStart;render();const n=$("pq");if(n){n.focus();n.setSelectionRange(pos,pos)}}
 });
 document.addEventListener("toggle",e=>{if(e.target.id==="newp")npOpen=e.target.open;if(e.target.open&&e.target.querySelectorAll)fitAll(e.target)},true);
@@ -1022,7 +1106,7 @@ document.addEventListener("submit",e=>{
  if(f.id==="tform"){if(!v.t.trim())return;W.todos.push({id:uid(),t:v.t.trim(),due:v.due||"",proj:v.proj||"",done:false});save();render();$("tform").t.focus();return}
  if(f.id==="lform"){const p=projBy(dp);if(!v.t.trim())return;p.log.push({id:uid(),d:v.d||iso(today()),t:v.t.trim()});p.log.sort((a,b)=>a.d.localeCompare(b.d));save();drawProj(p);$("lform").t.focus();return}
  if(f.id==="cform"){if(!v.t.trim())return;W.cpd.push({id:uid(),date:v.date||iso(today()),t:v.t.trim(),type:v.type,h:Math.max(0,+v.h||0),planned:!!v.planned,comp:v.comp,note:(v.note||"").trim()});save();render();return}
- if(f.id==="tilform"){const tx=(v.t||"").trim();if(!tx)return;W.cpd.push({id:uid(),date:iso(today()),t:tx,type:"On the job",h:0.25,planned:false,comp:v.comp||"A1",note:"Today I learned",til:true});save();render();const n=document.querySelector('#tilform [name="t"]');n&&n.focus();return}
+ if(f.id==="tilform"){const tx=(v.t||"").trim();if(!tx)return;W.kl=W.kl||[];W.kl.push({id:uid(),date:iso(today()),t:tx,src:v.src||"My own work",proj:v.proj||"",comp:v.comp||"",why:(v.why||"").trim()});save();render();const n=document.querySelector('#tilform [name="t"]');n&&n.focus();return}
  if(f.id==="npform"){const name=(v.name||"").trim();if(!name)return;
   const p={id:uid(),name,status:v.status||"active",start:v.start||"",end:v.end||"",role:(v.role||"").trim(),summary:(v.summary||"").trim(),prin:[],comps:COMP.map(x=>x.c).filter(c=>npC.has(c)),tpl:[...npT],c:"",a:"",r:"",log:[],next:""};
   W.projects.push(p);npC=new Set();npT=new Set();npOpen=false;W.pf="all";pq="";save();render();openProj(p.id);return}
